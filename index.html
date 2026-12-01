@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Button</title>
+<meta name="description" content="Hot Button chronicles strange and interesting stories in the world of video games.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600;700&family=Libre+Franklin:wght@600;700&display=swap">
+<style>
+:root{
+  --red:#d7191f;
+  --yellow:#ffd21f;
+  --white:#ffffff;
+  --black:#0d0d0d;
+  --grey:#3a3a3a;
+  --cream:#fff4c2;
+  --display:'Libre Franklin',Georgia,'Times New Roman',serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --pixel:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);background:var(--white);color:var(--black);-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,#ep-track:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1500px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* nav */
+.nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;align-items:center;gap:14px;min-height:44px}
+.brand img{height:48px;width:auto;display:block}
+.brand span{font-family:var(--display);font-weight:700;font-size:24px;letter-spacing:.02em;color:var(--yellow)}
+.nav-links{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600;font-size:15px}
+.nav-links a{padding:12px 0}
+.nav-links a:hover{color:var(--yellow)}
+
+/* hero */
+.hero{background:var(--black);color:var(--white)}
+.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:56px 88px}
+.hero-copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-family:var(--pixel);font-size:12px;line-height:1.6;color:var(--yellow);letter-spacing:.04em}
+h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;font-size:clamp(48px,8vw,104px);line-height:.96;text-wrap:balance;color:var(--yellow)}
+h1 span{color:var(--red)}
+.lede{margin:0;font-size:22px;line-height:1.5;max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;font-weight:700;font-size:16px;border:3px solid var(--black)}
+.btn-yellow{background:var(--yellow);color:var(--black)}
+.btn-yellow:hover{background:var(--white)}
+.btn-ghost{border-color:var(--white);color:var(--white)}
+.btn-ghost:hover{background:var(--white);color:var(--black)}
+.hero-logo{flex:1 1 320px;min-width:0;display:flex;justify-content:center}
+.hero-stat{width:100%;max-width:440px;background:var(--red);border:5px solid var(--yellow);box-shadow:12px 12px 0 var(--black);padding:36px;display:flex;flex-direction:column;gap:14px}
+.hero-stat .label{font-family:var(--pixel);font-size:11px;line-height:1.7;color:var(--yellow)}
+.hero-stat .num{font-family:var(--display);font-weight:700;font-size:clamp(72px,12vw,140px);line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
+.hero-stat p{margin:0;font-size:18px;line-height:1.5;color:var(--yellow)}
+
+/* hazard stripe */
+.stripe{height:24px;border-top:4px solid var(--black);border-bottom:4px solid var(--black);background:repeating-linear-gradient(135deg,var(--black) 0 18px,var(--yellow) 18px 36px)}
+
+/* episodes */
+.episodes .wrap{padding-block:88px;display:flex;flex-direction:column;gap:40px}
+.ep-head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(34px,5vw,56px);line-height:1;text-wrap:balance}
+.episodes h2{color:var(--red)}
+.ep-sub{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--grey)}
+.arrows{display:flex;gap:12px}
+.arrows button{width:56px;height:56px;padding:0;background:var(--black);border:3px solid var(--black);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrows button:hover{background:var(--red)}
+#ep-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 14px 22px 4px;margin:0 -14px 0 -4px;min-width:0;scrollbar-color:var(--red) var(--white)}
+.card{position:relative;flex:none;width:min(320px,78vw);aspect-ratio:1/1;scroll-snap-align:start;background:var(--black);border:4px solid var(--black);box-shadow:8px 8px 0 var(--yellow);overflow:hidden;color:var(--white)}
+.card .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.card:hover .art{transform:scale(1.05)}
+.shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.96) 0%,rgba(13,13,13,.82) 34%,rgba(13,13,13,0) 68%),linear-gradient(to bottom,rgba(13,13,13,.5) 0%,rgba(13,13,13,0) 22%);pointer-events:none}
+.card-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
+.tag{font-family:var(--pixel);font-size:12px;background:var(--red);color:var(--white);padding:8px 10px}
+.date{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--white);background:rgba(13,13,13,.82);padding:7px 9px}
+.card-title{position:absolute;left:0;right:0;bottom:0;padding:18px;font-weight:700;font-size:20px;line-height:1.25;overflow-wrap:anywhere;display:block;color:var(--white)}
+.card-title span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.card-title::after{content:"";position:absolute;inset:-400px 0 0 0}
+.card-title:hover span{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+.play{position:absolute;z-index:2;left:50%;top:40%;transform:translate(-50%,-50%);width:68px;height:68px;padding:0;background:var(--yellow);border:4px solid var(--black);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.play:hover{background:var(--white)}
+.play .i-pause{display:none}
+.card.playing .play .i-pause{display:block}
+.card.playing .play .i-play{display:none}
+.card.playing{border-color:var(--red)}
+
+/* about */
+.about{background:var(--white)}
+.about .wrap{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center;padding-block:88px}
+.about-copy{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.about h2{color:var(--red)}
+.about p{margin:0;line-height:1.6}
+.about .big{font-size:20px}
+.about-logo{flex:1 1 100px;min-width:0;background:var(--red);border:4px solid var(--yellow);padding:32px}
+.about-logo img{display:block;width:100%;height:auto;border:4px solid var(--white)}
+.handle{color:var(--red);font-weight:700;border-bottom:2px solid var(--yellow)}
+.handle:hover{color:var(--yellow);border-color:var(--red)}
+
+/* social */
+.social {background:var(--black);color:var(--white)}
+.social .wrap{display:flex;flex-direction:column;gap:32px;padding-block:88px}
+.social h2{color:var(--yellow)}
+.social p{margin:0;font-size:18px;line-height:1.55}
+.soc{background:var(--black);color:var(--yellow);border-color:var(--white)}
+.soc:hover{background:var(--red); border-color:var(--yellow)}
+
+/* subscribe */
+.subscribe{background:var(--black);color:var(--white)}
+.subscribe .wrap{display:flex;flex-direction:column;gap:32px;padding-block:88px}
+.subscribe h2{color:var(--yellow)}
+.subscribe p{margin:0;font-size:18px;line-height:1.55}
+.plat{background:var(--black);color:var(--yellow);border-color:var(--white)}
+.plat:hover{background:var(--red); border-color:var(--yellow)}
+
+footer{background:var(--black);color:var(--white);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center;padding-block:32px}
+footer strong{font-family:var(--display);font-weight:700;font-size:18px;color:var(--yellow)}
+
+.eyebrow,.tag,.hero-stat .label{font-family:var(--pixel);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.btn,.nav-links,.date,.ep-sub,.handle{font-family:var(--pixel)}
+.btn{letter-spacing:.02em}
+.brand span{letter-spacing:.04em;font-weight:900}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="menu">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <img src="logo.png" alt="Hot Button logo">
+      <span>HOT BUTTON</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#episodes">Episodes</a>
+      <a href="#social">Follow</a>
+      <a href="#about">About</a>
+      <a href="#subscribe">Subscribe</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Hot <span>Button</span></h1>
+      <p class="lede">Chronicling strange and interesting stories in the world of video games.</p>
+      <div class="btns">
+        <a class="btn btn-yellow" href="#episodes">Episodes</a>
+        <a class="btn btn-yellow" href="#social">Follow</a>
+        <a class="btn btn-yellow" href="#subscribe">Subscribe</a>
+      </div>
+    </div>
+    <div class="about-logo"><img src="art.png" alt="Hot Button logo: a big red arcade button on a gray base with black and yellow hazard stripes"></div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="episodes" id="episodes">
+  <div class="wrap">
+    <div class="ep-head">
+      <div>
+        <h2>Episode Feed</h2>
+        <span class="ep-sub" id="ep-count">Loading episodes...</span>
+      </div>
+      <div class="arrows">
+        <button type="button" id="prev" aria-label="Show newer episodes">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 L7 12 L15 20" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="square"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="Show older episodes">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 L17 12 L9 20" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="square"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="ep-track" tabindex="0" aria-label="Episode carousel"></div>
+        <div class="btns">
+        <a class="btn btn-yellow" href="https://hotbutton.podbean.com/">Episode List</a>
+      </div>
+  </div>
+</section>
+
+<section class="social" id="social">
+  <div class="wrap">
+    <h2>Follow Hot Button</h2>
+    <p>Follow us on our socials to see posts about new episodes and more updates.</p>
+    <div class="btns">
+      <a class="btn soc" href="https://x.com/HotButtonCast">Twitter</a>
+      <a class="btn soc" href="https://www.facebook.com/hotbuttoncast">Facebook</a>
+      <a class="btn soc" href="https://www.instagram.com/hotbuttoncast">Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-copy">
+      <h2>About the show</h2>
+      <p class="big">Hot Button is a podcast about video game industry and culture. <br><br>Each episode digs into development stories, controversies, moments in gaming history, and more.<br><br>We also have commentaries so you can watch along to video game movies with us, before we tell you their history. <br><br> And tune in once a year to hear about our favorite games of the year.</p>
+      <p class="big">Hosted by Randall Beatrice (<a class="handle" href="https://x.com/RestartRandy">@RestartRandy</a>) and Austin Blakeslee (<a class="handle" href="https://x.com/austinblakeslee">@austinblakeslee</a>).</p>
+    </div>
+	<div class="hero-logo">
+      <div class="hero-stat">
+        <div class="label">EPISODE ARCHIVE</div>
+        <div class="num" id="stat-num">126</div>
+        <p>numbered episodes and counting, plus movie commentaries, Game of the Year deliberations, and more!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="subscribe" id="subscribe">
+  <div class="wrap">
+    <h2>Never miss an episode.</h2>
+    <p>Follow Hot Button in your favorite podcast app. New episodes land in your feed the moment they go live.</p>
+    <div class="btns">
+      <a class="btn plat" href="https://podcasts.apple.com/us/podcast/hot-button/id1442963939">Apple Podcasts</a>
+      <a class="btn plat" href="https://open.spotify.com/show/4jkujORG04LBpAP2Fp2qnE">Spotify</a>
+      <a class="btn plat" href="https://www.youtube.com/channel/UCA81VoFvgVcnvHvsCK2SN3Q">YouTube</a>
+      <a class="btn plat" href="https://hotbutton.podbean.com">Podbean</a>
+      <a class="btn plat" href="https://feed.podbean.com/hotbutton/feed.xml">RSS feed</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="#menu"><strong> BACK TO TOP</strong></a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var FEED = 'https://feed.podbean.com/hotbutton/feed.xml';
+  var track = document.getElementById('ep-track');
+  var countEl = document.getElementById('ep-count');
+  var statEl = document.getElementById('stat-num');
+  var CHANNEL_ART = 'https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png';
+
+  function tagFor(full) {
+    var m = full.match(/^Episode (\d+):\s*(.*)$/);
+    if (m) return { tag: '#' + m[1], title: m[2] };
+    var tag = 'SPECIAL';
+    if (/Game of the Year/.test(full)) tag = 'GOTY';
+    else if (/Movie Commentary|The Commentary/.test(full)) tag = 'FILM';
+    else if (/Game Awards/.test(full)) tag = 'AWARDS';
+    else if (/E3/.test(full)) tag = 'E3';
+    else if (/Interview/.test(full)) tag = 'GUEST';
+    return { tag: tag, title: full };
+  }
+
+  var audio = new Audio();
+  audio.preload = 'none';
+  var current = null;
+  function setState(c, b, playing, title) {
+    if (!c) return;
+    c.classList.toggle('playing', playing);
+    b.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + title);
+  }
+  function togglePlay(card, btn, src, title) {
+    if (current && current.btn === btn) {
+      if (audio.paused) { audio.play().catch(function () {}); setState(card, btn, true, title); }
+      else { audio.pause(); setState(card, btn, false, title); }
+      return;
+    }
+    if (current) setState(current.card, current.btn, false, current.title);
+    current = { card: card, btn: btn, title: title };
+    audio.src = src;
+    audio.play().then(function () { setState(card, btn, true, title); })
+      .catch(function () { setState(card, btn, false, title); });
+  }
+  audio.addEventListener('ended', function () {
+    if (current) setState(current.card, current.btn, false, current.title);
+  });
+
+  function render(list) {
+    var frag = document.createDocumentFragment();
+    var numbered = 0;
+    list.forEach(function (ep) {
+      var t = tagFor(ep.title);
+      if (t.tag.charAt(0) === '#') numbered = Math.max(numbered, parseInt(t.tag.slice(1), 10));
+      var card = document.createElement('div');
+      card.className = 'card';
+      var art = document.createElement('img'); art.className = 'art'; art.alt = ''; art.loading = 'lazy';
+      art.width = 320; art.height = 320;
+      art.src = ep.image || CHANNEL_ART;
+      art.addEventListener('error', function () { if (art.src !== CHANNEL_ART) art.src = CHANNEL_ART; });
+      var shade = document.createElement('div'); shade.className = 'shade';
+      var top = document.createElement('div'); top.className = 'card-top';
+      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = t.tag;
+      var date = document.createElement('span'); date.className = 'date'; date.textContent = ep.date;
+      top.appendChild(tag); top.appendChild(date);
+      var link = document.createElement('a'); link.className = 'card-title'; link.href = ep.link;
+      link.title = t.title;
+      var span = document.createElement('span'); span.textContent = t.title; link.appendChild(span);
+      card.appendChild(art); card.appendChild(shade); card.appendChild(top); card.appendChild(link);
+      if (ep.audio) {
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'play';
+        btn.setAttribute('aria-label', 'Play ' + t.title);
+        btn.innerHTML = '<svg class="i-play" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3 L22 13 L6 23 Z" fill="#0d0d0d"/></svg><svg class="i-pause" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="6" height="20" fill="#0d0d0d"/><rect x="15" y="3" width="6" height="20" fill="#0d0d0d"/></svg>';
+        btn.addEventListener('click', function () { togglePlay(card, btn, ep.audio, t.title); });
+        card.appendChild(btn);
+      }
+      frag.appendChild(card);
+    });
+    track.replaceChildren(frag);
+    track.scrollLeft = 0;
+    countEl.textContent = list.length + ' uploads including main episodes, commentaries, game of the year, and more.';
+    if (numbered) statEl.textContent = numbered;
+  }
+
+  function parseFeed(xmlText) {
+    var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+    var items = Array.prototype.slice.call(doc.querySelectorAll('item'));
+    var out = items.map(function (it) {
+      var title = (it.querySelector('title') || {}).textContent || '';
+      var link = (it.querySelector('link') || {}).textContent || '';
+      var pub = (it.querySelector('pubDate') || {}).textContent || '';
+      var enc = it.querySelector('enclosure');
+      var audioUrl = enc ? (enc.getAttribute('url') || '') : '';
+      var imgEl = it.getElementsByTagName('itunes:image')[0];
+      var image = imgEl ? (imgEl.getAttribute('href') || '') : '';
+      var d = new Date(pub);
+      if (!title || !link || isNaN(d)) return null;
+      return {
+        ts: d.getTime(),
+        image: image,
+        audio: audioUrl,
+        title: title.trim(),
+        link: link.trim(),
+        date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+      };
+    }).filter(Boolean);
+    out.sort(function (a, b) { return b.ts - a.ts; });
+    return out;
+  }
+
+  // 1) Show the saved list right away. 2) Try to refresh it from the live feed.
+  fetch('episodes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (list) { if (list && list.length) render(list); })
+    .catch(function () { countEl.textContent = 'Episodes are on Podbean.'; })
+    .then(function () {
+      return fetch(FEED, { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (xml) {
+          var live = parseFeed(xml);
+          if (live.length > 20) render(live);
+        });
+    })
+    .catch(function () { /* the browser may block reading the feed; the saved list stays */ });
+
+  function scrollTrack(dir) {
+    track.scrollBy({ left: dir * Math.max(300, track.clientWidth * 0.8), behavior: 'smooth' });
+  }
+  document.getElementById('prev').addEventListener('click', function () { scrollTrack(-1); });
+  document.getElementById('next').addEventListener('click', function () { scrollTrack(1); });
+})();
+</script>
+</body>
+</html>
