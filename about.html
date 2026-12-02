@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hot Button is a podcast about video game industry and culture, hosted by Randall Beatrice and Austin Blakeslee.">
+<meta property="og:site_name" content="Hot Button">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About | Hot Button">
+<meta property="og:description" content="Hot Button is a podcast about video game industry and culture, hosted by Randall Beatrice and Austin Blakeslee.">
+<meta property="og:image" content="https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png">
+<meta property="og:image:alt" content="Hot Button podcast artwork">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="About | Hot Button">
+<meta name="twitter:description" content="Hot Button is a podcast about video game industry and culture, hosted by Randall Beatrice and Austin Blakeslee.">
+<meta name="twitter:image" content="https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png">
+<title>About | Hot Button</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600;700&family=Libre+Franklin:wght@600;700&display=swap">
+<style>
+:root{
+  --red:#d7191f;
+  --yellow:#ffd21f;
+  --white:#ffffff;
+  --black:#0d0d0d;
+  --grey:#3a3a3a;
+  --cream:#fff4c2;
+  --display:'Libre Franklin',Georgia,'Times New Roman',serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --pixel:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);background:var(--white);color:var(--black);-webkit-text-size-adjust:100%;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1500px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* nav (same as the other pages) */
+.nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;align-items:center;gap:14px;min-height:44px}
+.brand img{height:48px;width:auto;display:block}
+.brand span{font-family:var(--display);font-size:24px;letter-spacing:.04em;font-weight:900;color:var(--yellow)}
+.nav-links{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600;font-size:15px;font-family:var(--pixel)}
+.nav-links a{padding:12px 0}
+.nav-links a:hover{color:var(--yellow)}
+.nav-links a.current{color:var(--yellow);cursor:default}
+
+/* page header */
+.page-head{background:var(--black);color:var(--white)}
+.page-head .wrap{padding-block:56px 64px}
+h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;font-size:clamp(40px,7vw,88px);line-height:.98;color:var(--yellow);text-wrap:balance}
+
+/* about */
+.about{background:var(--white);color:var(--black)}
+.about .wrap{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center;padding-block:88px}
+.about-copy{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.about p{margin:0;line-height:1.6;color:var(--black)}
+.about .big{font-size:20px}
+.handle{color:var(--red);font-weight:700;border-bottom:3px solid var(--yellow);font-family:var(--pixel)}
+.handle:hover{background:var(--yellow);color:var(--black)}
+.hero-logo{flex:1 1 320px;min-width:0;display:flex;justify-content:center}
+.hero-stat{width:100%;max-width:440px;background:var(--red);border:5px solid var(--yellow);box-shadow:12px 12px 0 var(--black);padding:36px;display:flex;flex-direction:column;gap:14px}
+.hero-stat .label{font-family:var(--pixel);font-size:11px;line-height:1.7;color:var(--yellow);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero-stat .num{font-family:var(--display);font-weight:700;font-size:clamp(72px,12vw,140px);line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
+.hero-stat p{margin:0;font-size:18px;line-height:1.5;color:var(--yellow)}
+
+.stripe{height:24px;border-top:4px solid var(--black);border-bottom:4px solid var(--black);background:repeating-linear-gradient(135deg,var(--black) 0 18px,var(--yellow) 18px 36px)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.group-label{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.link-group{display:flex;flex-direction:column;gap:10px}
+.logo-row{display:flex;flex-wrap:wrap;gap:12px}
+.logo-tile{display:flex;align-items:center;justify-content:center;height:64px;min-width:64px;padding:10px 14px;background:var(--black);border:3px solid var(--black)}
+.logo-tile:hover{background:var(--black);border-color:var(--yellow)}
+.logo-tile img{display:none;height:38px;width:auto;max-width:120px}
+.logo-tile.ok img{display:block}
+.logo-tile .logo-name{font-family:var(--pixel);font-weight:700;font-size:14px;color:var(--white)}
+.logo-tile.ok .logo-name{display:none}
+/* footer */
+footer{background:var(--black);color:var(--white);font-size:14px}
+footer .wrap{display:flex;flex-direction:column;gap:28px;padding-block:40px 32px}
+.foot-top{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start;justify-content:space-between}
+.foot-groups{display:flex;flex-wrap:wrap;gap:24px 48px}
+footer .logo-tile .logo-name{color:var(--white)}
+footer .totop strong{font-family:var(--display);font-weight:700;font-size:18px;color:var(--yellow)}
+footer .totop:hover strong{color:var(--white)}
+.copy{font-family:var(--pixel);font-size:13px;font-weight:600;color:#bdbdbd;border-top:2px solid #333;padding-top:20px}
+/* suggest a topic */
+.suggest{background:var(--yellow);color:var(--black)}
+.suggest .wrap{display:flex;flex-direction:column;gap:24px;padding-block:72px}
+.suggest h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5vw,48px);line-height:1;color:var(--black);text-wrap:balance}
+.suggest p{margin:0;font-size:20px;line-height:1.55;max-width:640px}
+.suggest .biz{font-family:var(--pixel);font-weight:600;font-size:17px}
+.suggest .addr{font-family:var(--pixel);font-weight:700;font-size:17px;color:var(--black);border-bottom:3px solid var(--black)}
+.suggest .addr:hover{background:var(--black);color:var(--yellow)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;font-family:var(--pixel);font-weight:700;font-size:16px;letter-spacing:.02em;border:3px solid var(--black)}
+.btn-dark{background:var(--black);color:var(--yellow);border-color:var(--white)}
+.btn-dark:hover{background:var(--red);border-color:var(--yellow)}
+</style>
+</head>
+<body>
+
+<header class="nav" id="menu">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Hot Button logo">
+      <span>HOT BUTTON</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="episodes.html">Episodes</a>
+      <a class="current" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <h1>About the Show</h1>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-copy">
+      <p class="big">Hot Button is a podcast about video game industry and culture. <br><br>Each episode digs into development stories, controversies, moments in gaming history, and more.<br><br>We also have commentaries so you can watch along to video game movies with us, before we tell you their history. <br><br> And tune in once a year to hear about our favorite games of the year.</p>
+      <p class="big">Hosted by Randall Beatrice (<a class="handle" href="https://x.com/RestartRandy">@RestartRandy</a>) and Austin Blakeslee (<a class="handle" href="https://x.com/austinblakeslee">@austinblakeslee</a>).</p>
+    </div>
+	<div class="hero-logo">
+      <div class="hero-stat">
+        <div class="label">EPISODE ARCHIVE</div>
+        <div class="num" id="stat-num">126</div>
+        <p>numbered episodes and counting, plus movie commentaries, Game of the Year deliberations, and more!</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="suggest" id="suggest">
+  <div class="wrap">
+    <h2>Got a topic for us?</h2>
+    <p>Know a  video game story that deserves an episode? Let us know here!</p>
+    <div class="btns">
+      <a class="btn btn-dark" href="https://forms.gle/N2KYedWy4iYANC5h9" target="_blank" rel="noopener">Suggest a topic</a>
+    </div>
+    <p class="biz">Business inquiries: <a class="addr" href="mailto:hotbuttonpodcast@gmail.com?subject=Business%20inquiry">hotbuttonpodcast@gmail.com</a></p>
+  </div>
+</section>
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-groups">
+        <div class="link-group">
+          <div class="group-label">Listen</div>
+          <div class="logo-row">
+          <a class="logo-tile" data-logo="apple-podcasts" href="https://podcasts.apple.com/us/podcast/hot-button/id1442963939" target="_blank" rel="noopener" aria-label="Apple Podcasts" title="Apple Podcasts"><img alt=""><span class="logo-name">Apple Podcasts</span></a>
+          <a class="logo-tile" data-logo="spotify" href="https://open.spotify.com/show/4jkujORG04LBpAP2Fp2qnE" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><img alt=""><span class="logo-name">Spotify</span></a>
+          <a class="logo-tile" data-logo="youtube" href="https://www.youtube.com/channel/UCA81VoFvgVcnvHvsCK2SN3Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img alt=""><span class="logo-name">YouTube</span></a>
+          <a class="logo-tile" data-logo="podbean" href="https://hotbutton.podbean.com" target="_blank" rel="noopener" aria-label="Podbean" title="Podbean"><img alt=""><span class="logo-name">Podbean</span></a>
+          <a class="logo-tile" data-logo="rss" href="https://feed.podbean.com/hotbutton/feed.xml" target="_blank" rel="noopener" aria-label="RSS" title="RSS"><img alt=""><span class="logo-name">RSS</span></a>
+          </div>
+        </div>
+        <div class="link-group">
+          <div class="group-label">Follow</div>
+          <div class="logo-row">
+          <a class="logo-tile" data-logo="twitter" href="https://x.com/HotButtonCast" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><img alt=""><span class="logo-name">Twitter</span></a>
+          <a class="logo-tile" data-logo="facebook" href="https://www.facebook.com/hotbuttoncast" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img alt=""><span class="logo-name">Facebook</span></a>
+          <a class="logo-tile" data-logo="instagram" href="https://www.instagram.com/hotbuttoncast" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img alt=""><span class="logo-name">Instagram</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="totop" href="#menu"><strong>BACK TO TOP</strong></a>
+    </div>
+    <div class="copy">&copy; <span id="yr">2026</span> Hot Button. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+// Keeps the episode count up to date from the episode list (and the live feed when the browser allows it).
+(function () {
+  var statEl = document.getElementById('stat-num');
+  function newest(list) {
+    var n = 0;
+    list.forEach(function (ep) {
+      var m = String(ep.title).match(/^Episode (\d+):/);
+      if (m) n = Math.max(n, parseInt(m[1], 10));
+    });
+    return n;
+  }
+  function show(list) { var n = newest(list); if (n && statEl) statEl.textContent = n; }
+  fetch('episodes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(show)
+    .catch(function () {})
+    .then(function () {
+      return fetch('https://feed.podbean.com/hotbutton/feed.xml', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (xml) {
+          var doc = new DOMParser().parseFromString(xml, 'text/xml');
+          var items = Array.prototype.slice.call(doc.querySelectorAll('item'));
+          if (items.length > 20) show(items.map(function (it) { return { title: (it.querySelector('title') || {}).textContent || '' }; }));
+        });
+    })
+    .catch(function () {});
+})();
+</script>
+<script>
+// Loads logos/<name>.svg, then logos/<name>.png. If neither exists, the tile shows the service name.
+(function () {
+  document.querySelectorAll('.logo-tile').forEach(function (tile) {
+    var key = tile.getAttribute('data-logo');
+    var img = tile.querySelector('img');
+    var tries = ['logos/' + key + '.svg', 'logos/' + key + '.png'];
+    function next() {
+      if (!tries.length) return;
+      img.src = tries.shift();
+    }
+    img.addEventListener('load', function () { tile.classList.add('ok'); });
+    img.addEventListener('error', next);
+    next();
+  });
+})();
+</script>
+<script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>
+</body>
+</html>

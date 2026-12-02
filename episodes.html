@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every episode of Hot Button, the podcast about strange and interesting stories in the world of video games.">
+<meta property="og:site_name" content="Hot Button">
+<meta property="og:type" content="website">
+<meta property="og:title" content="All Episodes | Hot Button">
+<meta property="og:description" content="Every episode of Hot Button, the podcast about strange and interesting stories in the world of video games.">
+<meta property="og:image" content="https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png">
+<meta property="og:image:alt" content="Hot Button podcast artwork">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="All Episodes | Hot Button">
+<meta name="twitter:description" content="Every episode of Hot Button, the podcast about strange and interesting stories in the world of video games.">
+<meta name="twitter:image" content="https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png">
+<title>All Episodes | Hot Button</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600;700&family=Libre+Franklin:wght@600;700&display=swap">
+<style>
+:root{
+  --red:#d7191f;
+  --yellow:#ffd21f;
+  --white:#ffffff;
+  --black:#0d0d0d;
+  --grey:#3a3a3a;
+  --cream:#fff4c2;
+  --display:'Libre Franklin',Georgia,'Times New Roman',serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --pixel:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);background:var(--white);color:var(--black);-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1500px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* nav (same as the other pages) */
+.nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;align-items:center;gap:14px;min-height:44px}
+.brand img{height:48px;width:auto;display:block}
+.brand span{font-family:var(--display);font-size:24px;letter-spacing:.04em;font-weight:900;color:var(--yellow)}
+.nav-links{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600;font-size:15px;font-family:var(--pixel)}
+.nav-links a{padding:12px 0}
+.nav-links a:hover{color:var(--yellow)}
+.nav-links a.current{color:var(--yellow);cursor:default}
+
+/* top band */
+.hero{background:var(--black);color:var(--white)}
+.hero .wrap{display:flex;flex-direction:column;gap:32px;padding-block:56px 64px}
+h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;font-size:clamp(40px,7vw,88px);line-height:.98;text-wrap:balance;color:var(--yellow)}
+.lede{margin:0;font-size:20px;line-height:1.5;max-width:620px}
+.group-label{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.link-group{display:flex;flex-direction:column;gap:10px}
+.logo-row{display:flex;flex-wrap:wrap;gap:12px}
+.logo-tile{display:flex;align-items:center;justify-content:center;height:64px;min-width:64px;padding:10px 14px;background:var(--black);border:3px solid var(--black)}
+.logo-tile:hover{background:var(--black);border-color:var(--yellow)}
+.logo-tile img{display:none;height:38px;width:auto;max-width:120px}
+.logo-tile.ok img{display:block}
+.logo-tile .logo-name{font-family:var(--pixel);font-weight:700;font-size:14px;color:var(--white)}
+.logo-tile.ok .logo-name{display:none}
+
+.stripe{height:24px;border-top:4px solid var(--black);border-bottom:4px solid var(--black);background:repeating-linear-gradient(135deg,var(--black) 0 18px,var(--yellow) 18px 36px)}
+
+/* list */
+.list .wrap{padding-block:72px;display:flex;flex-direction:column;gap:32px}
+.list-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;justify-content:space-between}
+h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5vw,48px);line-height:1;color:var(--red)}
+.count{font-family:var(--pixel);font-size:15px;font-weight:600;color:var(--grey)}
+#rows{display:flex;flex-direction:column;border-top:4px solid var(--black);scroll-margin-top:16px}
+.row{display:flex;align-items:center;gap:20px;padding:16px 8px;border-bottom:2px solid var(--black)}
+.row:hover{background:var(--cream)}
+.row img{flex:none;width:96px;height:96px;object-fit:cover;border:3px solid var(--black);background:var(--black)}
+.row-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.row-meta{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.tag{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:var(--white);padding:6px 9px}
+.date{font-family:var(--pixel);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--grey)}
+.row-title{font-weight:700;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.row-go{flex:none;width:48px;height:48px;background:var(--black);display:flex;align-items:center;justify-content:center}
+.row:hover .row-go{background:var(--red)}
+
+/* pager */
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.pg{min-width:48px;height:48px;padding:0 14px;background:var(--white);color:var(--black);border:3px solid var(--black);font-family:var(--pixel);font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pg:hover{background:var(--yellow)}
+.pg[aria-current="page"]{background:var(--black);color:var(--yellow);cursor:default}
+.pg[disabled]{opacity:.35;cursor:default}
+.pg[disabled]:hover{background:var(--white)}
+.gap{font-family:var(--pixel);font-weight:700;padding:0 4px}
+
+@media (max-width:560px){.row{gap:14px}.row img{width:72px;height:72px}.row-go{display:none}.row-title{font-size:18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* footer */
+footer{background:var(--black);color:var(--white);font-size:14px}
+footer .wrap{display:flex;flex-direction:column;gap:28px;padding-block:40px 32px}
+.foot-top{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start;justify-content:space-between}
+.foot-groups{display:flex;flex-wrap:wrap;gap:24px 48px}
+footer .logo-tile .logo-name{color:var(--white)}
+footer .totop strong{font-family:var(--display);font-weight:700;font-size:18px;color:var(--yellow)}
+footer .totop:hover strong{color:var(--white)}
+.copy{font-family:var(--pixel);font-size:13px;font-weight:600;color:#bdbdbd;border-top:2px solid #333;padding-top:20px}
+/* search + filters */
+.tools{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.search{flex:1 1 320px;min-width:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#q{width:100%;height:56px;padding:0 18px;font-family:var(--pixel);font-size:17px;font-weight:600;color:var(--black);background:var(--white);border:3px solid var(--black);border-radius:0;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#6b6b6b}
+#q:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-color:var(--black)}
+.chip{height:44px;padding:0 16px;background:var(--white);color:var(--black);border:3px solid var(--black);font-family:var(--pixel);font-weight:700;font-size:14px;cursor:pointer}
+.chip:hover{background:var(--yellow)}
+.filter{flex:0 1 300px;min-width:0;width:100%}
+#type{width:100%;height:56px;padding:0 52px 0 18px;font-family:var(--pixel);font-size:17px;font-weight:700;color:var(--black);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24'%3E%3Cpath d='M4 8 L12 16 L20 8' fill='none' stroke='%230d0d0d' stroke-width='4' stroke-linecap='square'/%3E%3C/svg%3E") no-repeat right 18px center;border:3px solid var(--black);border-radius:0;-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis}
+#type:hover{background-color:var(--yellow)}
+#type:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.empty{padding:40px 8px;font-size:20px;line-height:1.5}
+.empty button{margin-left:8px}
+</style>
+</head>
+<body>
+
+<header class="nav" id="menu">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="Hot Button logo">
+      <span>HOT BUTTON</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a class="current" aria-current="page">Episodes</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>All Episodes</h1>
+    <p class="lede">Every episode of Hot Button, newest first. Subscribe in your favorite app to get new ones as they come out.</p>
+    <div class="link-group">
+      <div class="group-label">Subscribe</div>
+      <div class="logo-row">
+        <a class="logo-tile" data-logo="apple-podcasts" href="https://podcasts.apple.com/us/podcast/hot-button/id1442963939" target="_blank" rel="noopener" aria-label="Apple Podcasts" title="Apple Podcasts"><img alt=""><span class="logo-name">Apple Podcasts</span></a>
+        <a class="logo-tile" data-logo="spotify" href="https://open.spotify.com/show/4jkujORG04LBpAP2Fp2qnE" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><img alt=""><span class="logo-name">Spotify</span></a>
+        <a class="logo-tile" data-logo="youtube" href="https://www.youtube.com/channel/UCA81VoFvgVcnvHvsCK2SN3Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img alt=""><span class="logo-name">YouTube</span></a>
+        <a class="logo-tile" data-logo="podbean" href="https://hotbutton.podbean.com" target="_blank" rel="noopener" aria-label="Podbean" title="Podbean"><img alt=""><span class="logo-name">Podbean</span></a>
+        <a class="logo-tile" data-logo="rss" href="https://feed.podbean.com/hotbutton/feed.xml" target="_blank" rel="noopener" aria-label="RSS" title="RSS"><img alt=""><span class="logo-name">RSS</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="list">
+  <div class="wrap">
+    <div class="list-head">
+      <h2>Episode list</h2>
+      <span class="count" id="count">Loading episodes...</span>
+    </div>
+    <div class="tools">
+      <div class="search">
+        <label class="sr" for="q">Search episodes</label>
+        <input id="q" type="search" placeholder="Search episodes" autocomplete="off">
+      </div>
+      <div class="filter">
+        <label class="sr" for="type">Filter by type</label>
+        <select id="type">
+          <option value="all">All episodes</option>
+          <option value="main">Episodes</option>
+          <option value="film">Movie commentaries</option>
+          <option value="awards">Awards &amp; Game of the Year</option>
+          <option value="special">Specials</option>
+        </select>
+      </div>
+    </div>
+    <div id="rows" tabindex="-1" aria-live="polite"></div>
+    <nav class="pager" id="pager" aria-label="Episode pages"></nav>
+  </div>
+</section>
+</main>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-groups">
+        <div class="link-group">
+          <div class="group-label">Listen</div>
+          <div class="logo-row">
+          <a class="logo-tile" data-logo="apple-podcasts" href="https://podcasts.apple.com/us/podcast/hot-button/id1442963939" target="_blank" rel="noopener" aria-label="Apple Podcasts" title="Apple Podcasts"><img alt=""><span class="logo-name">Apple Podcasts</span></a>
+          <a class="logo-tile" data-logo="spotify" href="https://open.spotify.com/show/4jkujORG04LBpAP2Fp2qnE" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><img alt=""><span class="logo-name">Spotify</span></a>
+          <a class="logo-tile" data-logo="youtube" href="https://www.youtube.com/channel/UCA81VoFvgVcnvHvsCK2SN3Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img alt=""><span class="logo-name">YouTube</span></a>
+          <a class="logo-tile" data-logo="podbean" href="https://hotbutton.podbean.com" target="_blank" rel="noopener" aria-label="Podbean" title="Podbean"><img alt=""><span class="logo-name">Podbean</span></a>
+          <a class="logo-tile" data-logo="rss" href="https://feed.podbean.com/hotbutton/feed.xml" target="_blank" rel="noopener" aria-label="RSS" title="RSS"><img alt=""><span class="logo-name">RSS</span></a>
+          </div>
+        </div>
+        <div class="link-group">
+          <div class="group-label">Follow</div>
+          <div class="logo-row">
+          <a class="logo-tile" data-logo="twitter" href="https://x.com/HotButtonCast" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><img alt=""><span class="logo-name">Twitter</span></a>
+          <a class="logo-tile" data-logo="facebook" href="https://www.facebook.com/hotbuttoncast" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img alt=""><span class="logo-name">Facebook</span></a>
+          <a class="logo-tile" data-logo="instagram" href="https://www.instagram.com/hotbuttoncast" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img alt=""><span class="logo-name">Instagram</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="totop" href="#menu"><strong>BACK TO TOP</strong></a>
+    </div>
+    <div class="copy">&copy; <span id="yr">2026</span> Hot Button. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var FEED = 'https://feed.podbean.com/hotbutton/feed.xml';
+  var CHANNEL_ART = 'https://pbcdn1.podbean.com/imglogo/image-logo/3841530/HB_SQUARE_1400x1400.png';
+  var PER_PAGE = 10;
+  var rowsEl = document.getElementById('rows');
+  var pagerEl = document.getElementById('pager');
+  var countEl = document.getElementById('count');
+  var qEl = document.getElementById('q');
+  var typeEl = document.getElementById('type');
+  var TYPES = { all: 1, main: 1, film: 1, awards: 1, special: 1 };
+  var list = [];
+  var state = { q: '', type: 'all', page: 1 };
+
+  function slugOf(link) {
+    var m = String(link).match(/\/e\/([^\/?#]+)/);
+    return m ? m[1] : '';
+  }
+  function tagFor(full) {
+    var m = full.match(/^Episode (\d+):\s*(.*)$/);
+    if (m) return { tag: '#' + m[1], title: m[2] };
+    var tag = 'SPECIAL';
+    if (/Game of the Year/.test(full)) tag = 'GOTY';
+    else if (/Movie Commentary|The Commentary/.test(full)) tag = 'FILM';
+    else if (/Game Awards/.test(full)) tag = 'AWARDS';
+    else if (/E3/.test(full)) tag = 'E3';
+    else if (/Interview/.test(full)) tag = 'GUEST';
+    return { tag: tag, title: full };
+  }
+  function typeOf(tag) {
+    if (tag.charAt(0) === '#') return 'main';
+    if (tag === 'FILM') return 'film';
+    if (tag === 'GOTY' || tag === 'AWARDS') return 'awards';
+    return 'special';
+  }
+  function plain(html) {
+    if (!html) return '';
+    var d = document.createElement('div');
+    d.innerHTML = String(html).replace(/<(script|style)[\s\S]*?<\/\1>/gi, '');
+    return d.textContent || '';
+  }
+  function prep(data) {
+    return data.map(function (ep) {
+      var t = tagFor(ep.title);
+      ep._t = t; ep._type = typeOf(t.tag);
+      ep._hay = (ep.title + ' ' + t.tag + ' ' + ep.date + ' ' + plain(ep.description)).toLowerCase();
+      return ep;
+    });
+  }
+  function stateFromUrl() {
+    var u = new URLSearchParams(location.search);
+    var n = parseInt(u.get('page'), 10);
+    state.page = isNaN(n) || n < 1 ? 1 : n;
+    state.q = u.get('q') || '';
+    var t = u.get('type') || 'all';
+    state.type = TYPES[t] ? t : 'all';
+    qEl.value = state.q;
+    typeEl.value = state.type;
+  }
+  function urlFromState() {
+    var u = new URLSearchParams();
+    if (state.q) u.set('q', state.q);
+    if (state.type !== 'all') u.set('type', state.type);
+    if (state.page > 1) u.set('page', state.page);
+    var s = u.toString();
+    return 'episodes.html' + (s ? '?' + s : '');
+  }
+  function filtered() {
+    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return list.filter(function (ep) {
+      if (state.type !== 'all' && ep._type !== state.type) return false;
+      for (var i = 0; i < words.length; i++) { if (ep._hay.indexOf(words[i]) < 0) return false; }
+      return true;
+    });
+  }
+
+  function renderRows(items) {
+    var start = (state.page - 1) * PER_PAGE;
+    var slice = items.slice(start, start + PER_PAGE);
+    var frag = document.createDocumentFragment();
+    if (!items.length) {
+      var e = document.createElement('p'); e.className = 'empty';
+      e.textContent = 'No episodes match your search.';
+      var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'chip'; clear.textContent = 'Clear search and filters';
+      clear.addEventListener('click', function () { state = { q: '', type: 'all', page: 1 }; qEl.value = ''; typeEl.value = 'all'; update(true, false); });
+      e.appendChild(clear); frag.appendChild(e);
+    }
+    slice.forEach(function (ep) {
+      var t = ep._t;
+      var a = document.createElement('a');
+      a.className = 'row';
+      a.href = 'episode.html?e=' + encodeURIComponent(slugOf(ep.link));
+      var img = document.createElement('img');
+      img.alt = ''; img.loading = 'lazy'; img.width = 96; img.height = 96;
+      img.src = ep.image || CHANNEL_ART;
+      img.addEventListener('error', function () { if (img.src !== CHANNEL_ART) img.src = CHANNEL_ART; });
+      var main = document.createElement('div'); main.className = 'row-main';
+      var meta = document.createElement('div'); meta.className = 'row-meta';
+      var tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = t.tag;
+      var date = document.createElement('span'); date.className = 'date'; date.textContent = ep.date;
+      meta.appendChild(tag); meta.appendChild(date);
+      var title = document.createElement('div'); title.className = 'row-title'; title.textContent = t.title;
+      main.appendChild(meta); main.appendChild(title);
+      var go = document.createElement('span'); go.className = 'row-go'; go.setAttribute('aria-hidden', 'true');
+      go.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="square"/></svg>';
+      a.appendChild(img); a.appendChild(main); a.appendChild(go);
+      frag.appendChild(a);
+    });
+    rowsEl.replaceChildren(frag);
+    var narrowed = state.q || state.type !== 'all';
+    if (!items.length) countEl.textContent = '0 episodes found';
+    else countEl.textContent = 'Showing ' + (start + 1) + ' to ' + (start + slice.length) + ' of ' + items.length + (narrowed ? ' matching episodes' : ' episodes');
+    document.title = (state.page > 1 ? 'Page ' + state.page + ' | ' : '') + 'All Episodes | Hot Button';
+  }
+
+  function pgBtn(label, target, opts) {
+    opts = opts || {};
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pg'; b.textContent = label;
+    if (opts.aria) b.setAttribute('aria-label', opts.aria);
+    if (opts.current) b.setAttribute('aria-current', 'page');
+    if (opts.disabled) b.disabled = true;
+    else if (!opts.current) b.addEventListener('click', function () { state.page = target; update(true, true); });
+    return b;
+  }
+  function renderPager(total) {
+    var frag = document.createDocumentFragment();
+    if (total > 1) {
+      frag.appendChild(pgBtn('Previous', state.page - 1, { disabled: state.page <= 1, aria: 'Previous page' }));
+      var prev = 0;
+      for (var i = 1; i <= total; i++) {
+        if (!(i === 1 || i === total || Math.abs(i - state.page) <= 1)) continue;
+        if (prev && i - prev > 1) { var g = document.createElement('span'); g.className = 'gap'; g.textContent = '...'; frag.appendChild(g); }
+        frag.appendChild(pgBtn(String(i), i, { current: i === state.page, aria: 'Page ' + i }));
+        prev = i;
+      }
+      frag.appendChild(pgBtn('Next', state.page + 1, { disabled: state.page >= total, aria: 'Next page' }));
+    }
+    pagerEl.replaceChildren(frag);
+  }
+
+  // push: add a history entry; scroll: jump to the top of the list
+  function update(push, scroll) {
+    var items = filtered();
+    var total = Math.max(1, Math.ceil(items.length / PER_PAGE));
+    state.page = Math.min(Math.max(1, state.page), total);
+    typeEl.value = state.type;
+    renderRows(items); renderPager(items.length ? total : 0);
+    if (push === true) history.pushState(null, '', urlFromState());
+    else if (push === 'replace') history.replaceState(null, '', urlFromState());
+    if (scroll) rowsEl.scrollIntoView({ block: 'start' });
+  }
+
+  var typing;
+  qEl.addEventListener('input', function () {
+    clearTimeout(typing);
+    typing = setTimeout(function () { state.q = qEl.value.trim(); state.page = 1; update('replace', false); }, 150);
+  });
+  typeEl.addEventListener('change', function () { state.type = typeEl.value; state.page = 1; update(true, false); });
+  window.addEventListener('popstate', function () { stateFromUrl(); update(false, false); });
+
+  function parseFeed(xmlText) {
+    var doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+    var items = Array.prototype.slice.call(doc.querySelectorAll('item'));
+    var out = items.map(function (it) {
+      var title = (it.querySelector('title') || {}).textContent || '';
+      var link = (it.querySelector('link') || {}).textContent || '';
+      var pub = (it.querySelector('pubDate') || {}).textContent || '';
+      var imgEl = it.getElementsByTagName('itunes:image')[0];
+      var d = new Date(pub);
+      if (!title || !link || isNaN(d)) return null;
+      return {
+        ts: d.getTime(),
+        image: imgEl ? (imgEl.getAttribute('href') || '') : '',
+        description: ((it.getElementsByTagName('content:encoded')[0] || it.querySelector('description') || {}).textContent || '').trim(),
+        title: title.trim(),
+        link: link.trim(),
+        date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+      };
+    }).filter(Boolean);
+    out.sort(function (a, b) { return b.ts - a.ts; });
+    return out;
+  }
+
+  stateFromUrl();
+  fetch('episodes.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (data) { if (data && data.length) { list = prep(data); update(false, false); } })
+    .catch(function () { countEl.textContent = 'Episodes are on Podbean.'; })
+    .then(function () {
+      return fetch(FEED, { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (xml) {
+          var live = parseFeed(xml);
+          if (live.length > 20) { list = prep(live); update(false, false); }
+        });
+    })
+    .catch(function () { /* the browser may block reading the feed; the saved list stays */ });
+})();
+</script>
+<script>
+// Loads logos/<name>.svg, then logos/<name>.png. If neither exists, the tile shows the service name.
+(function () {
+  document.querySelectorAll('.logo-tile').forEach(function (tile) {
+    var key = tile.getAttribute('data-logo');
+    var img = tile.querySelector('img');
+    var tries = ['logos/' + key + '.svg', 'logos/' + key + '.png'];
+    function next() {
+      if (!tries.length) return;
+      img.src = tries.shift();
+    }
+    img.addEventListener('load', function () { tile.classList.add('ok'); });
+    img.addEventListener('error', next);
+    next();
+  });
+})();
+</script>
+<script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>
+</body>
+</html>
