@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600;700&family=Libre+Franklin:wght@600;700&display=swap">
+<link rel="stylesheet" href="site.css">
 <style>
 :root{
   --red:#d7191f;
@@ -40,15 +41,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .wrap{max-width:1500px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
 
 /* nav (same as the home page) */
-.nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
-.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
-.brand{display:flex;align-items:center;gap:14px;min-height:44px}
-.brand img{height:48px;width:auto;display:block}
-.brand span{font-family:var(--display);font-size:24px;letter-spacing:.04em;font-weight:900;color:var(--yellow)}
-.nav-links{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600;font-size:15px;font-family:var(--pixel)}
-.nav-links a{padding:12px 0}
-.nav-links a:hover{color:var(--yellow)}
-.nav-links a.current{color:var(--yellow);cursor:default}
 
 /* player hero */
 .hero{background:var(--black);color:var(--white)}
@@ -61,10 +53,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .ep-date{font-family:var(--pixel);font-size:14px;font-weight:600;color:var(--white)}
 h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;font-size:clamp(30px,4.6vw,60px);line-height:1.05;text-wrap:balance;color:var(--yellow);overflow-wrap:anywhere}
 
-.player{background:var(--black);border:4px solid var(--white);padding:24px;display:flex;flex-direction:column;gap:20px;max-width:720px}
+.player{background:var(--red);color:var(--white);border:4px solid var(--yellow);padding:24px;display:flex;flex-direction:column;gap:20px;max-width:720px}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.skips{display:flex;flex-wrap:wrap;gap:12px;margin-left:auto}
 .ctl{height:56px;min-width:56px;padding:0 14px;background:var(--black);color:var(--yellow);border:3px solid var(--white);font-family:var(--pixel);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ctl:hover{background:var(--red);border-color:var(--yellow)}
+.ctl:hover{background:var(--yellow);color:var(--black);border-color:var(--black)}
 .bigplay{width:80px;height:80px;background:var(--yellow);border:4px solid var(--black);outline:3px solid var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .bigplay:hover{background:var(--white)}
 .bigplay .i-pause{display:none}
@@ -74,10 +67,18 @@ h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;fon
 .scrub span{flex:none;min-width:46px}
 .scrub span:last-child{text-align:right}
 input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:28px;background:transparent;cursor:pointer;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:12px;border:2px solid var(--white);background:linear-gradient(to right,var(--red) var(--p),#3a3a3a var(--p))}
-input[type=range]::-moz-range-track{height:8px;border:2px solid var(--white);background:linear-gradient(to right,var(--red) var(--p),#3a3a3a var(--p))}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border:2px solid var(--white);background:linear-gradient(to right,var(--yellow) var(--p),var(--black) var(--p))}
+input[type=range]::-moz-range-track{height:8px;border:2px solid var(--white);background:linear-gradient(to right,var(--yellow) var(--p),var(--black) var(--p))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:28px;margin-top:-10px;background:var(--yellow);border:3px solid var(--black);border-radius:0}
 input[type=range]::-moz-range-thumb{width:16px;height:22px;background:var(--yellow);border:3px solid var(--black);border-radius:0}
+.bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.vol{display:flex;align-items:center;gap:12px;flex:1 1 220px;max-width:340px}
+.vol input{flex:1}
+.vbtn{padding:0;width:56px;flex:none}
+.vbtn .x{display:none}
+.vbtn.muted .waves{display:none}
+.vbtn.muted .x{display:inline}
+.player .btn-yellow:hover{background:var(--black);color:var(--yellow);border-color:var(--black)}
 .nolisten{margin:0;font-size:18px;line-height:1.5;max-width:560px}
 
 .btns{display:flex;flex-wrap:wrap;gap:14px}
@@ -87,7 +88,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:22px;background:var(--yell
 .btn-yellow{background:var(--yellow);border-color:var(--black);color:var(--black)}
 .btn-yellow:hover{background:var(--red);color:var(--yellow);border-color:var(--yellow)}
 
-.stripe{height:24px;border-top:4px solid var(--black);border-bottom:4px solid var(--black);background:repeating-linear-gradient(135deg,var(--black) 0 18px,var(--yellow) 18px 36px)}
 
 /* keep listening */
 .more .wrap{padding-block:72px;display:flex;flex-direction:column;gap:32px}
@@ -100,24 +100,7 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5v
 .pn .d{font-family:var(--pixel);font-size:13px;font-weight:600;color:var(--grey)}
 
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.group-label{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
-.link-group{display:flex;flex-direction:column;gap:10px}
-.logo-row{display:flex;flex-wrap:wrap;gap:12px}
-.logo-tile{display:flex;align-items:center;justify-content:center;height:64px;min-width:64px;padding:10px 14px;background:var(--black);border:3px solid var(--black)}
-.logo-tile:hover{background:var(--black);border-color:var(--yellow)}
-.logo-tile img{display:none;height:38px;width:auto;max-width:120px}
-.logo-tile.ok img{display:block}
-.logo-tile .logo-name{font-family:var(--pixel);font-weight:700;font-size:14px;color:var(--white)}
-.logo-tile.ok .logo-name{display:none}
 /* footer */
-footer{background:var(--black);color:var(--white);font-size:14px}
-footer .wrap{display:flex;flex-direction:column;gap:28px;padding-block:40px 32px}
-.foot-top{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start;justify-content:space-between}
-.foot-groups{display:flex;flex-wrap:wrap;gap:24px 48px}
-footer .logo-tile .logo-name{color:var(--white)}
-footer .totop strong{font-family:var(--display);font-weight:700;font-size:18px;color:var(--yellow)}
-footer .totop:hover strong{color:var(--white)}
-.copy{font-family:var(--pixel);font-size:13px;font-weight:600;color:#bdbdbd;border-top:2px solid #333;padding-top:20px}
 /* description */
 .desc .wrap{padding-block:64px 8px}
 .desc h2{margin:0 0 20px;font-family:var(--display);font-weight:700;font-size:clamp(26px,3.5vw,38px);line-height:1;color:var(--red)}
@@ -130,19 +113,7 @@ footer .totop:hover strong{color:var(--white)}
 </head>
 <body>
 
-<header class="nav" id="menu">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <img src="logo.png" alt="Hot Button logo">
-      <span>HOT BUTTON</span>
-    </a>
-    <nav class="nav-links" aria-label="Main">
-      <a href="index.html">Home</a>
-      <a href="episodes.html">Episodes</a>
-      <a href="about.html">About</a>
-    </nav>
-  </div>
-</header>
+<script src="site.js"></script>
 
 <main>
 <section class="hero">
@@ -162,22 +133,33 @@ footer .totop:hover strong{color:var(--white)}
             <svg class="i-play" width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 3 L22 13 L6 23 Z" fill="#0d0d0d"/></svg>
             <svg class="i-pause" width="34" height="34" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="3" width="6" height="20" fill="#0d0d0d"/><rect x="15" y="3" width="6" height="20" fill="#0d0d0d"/></svg>
           </button>
-          <button type="button" class="ctl" id="back15" aria-label="Back 15 seconds">-15s</button>
-          <button type="button" class="ctl" id="fwd30" aria-label="Forward 30 seconds">+30s</button>
-          <button type="button" class="ctl" id="speed" aria-label="Playback speed">1x</button>
+          <div class="skips">
+            <button type="button" class="ctl" id="back15" aria-label="Back 15 seconds">-15s</button>
+            <button type="button" class="ctl" id="fwd15" aria-label="Forward 15 seconds">+15s</button>
+            <button type="button" class="ctl" id="speed" aria-label="Playback speed">1x</button>
+          </div>
         </div>
         <div class="scrub">
           <span id="cur">0:00</span>
           <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Seek">
           <span id="dur">--:--</span>
         </div>
+        <div class="bottom">
+          <div class="vol">
+            <button type="button" class="ctl vbtn" id="mute" aria-label="Mute" aria-pressed="false">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M15 9l6 6M21 9l-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <input type="range" id="vol" min="0" max="100" value="100" step="1" aria-label="Volume">
+          </div>
+          <a class="btn btn-yellow" id="podbean-link" href="https://hotbutton.podbean.com/" target="_blank" rel="noopener">Open on Podbean</a>
+        </div>
       </div>
 
       <p class="nolisten" id="nolisten" hidden>The player is not available for this episode yet. You can still listen on Podbean.</p>
 
       <div class="btns">
-        <a class="btn btn-yellow" id="podbean-link" href="https://hotbutton.podbean.com/" target="_blank" rel="noopener">Open on Podbean</a>
-        <a class="btn btn-dark" href="index.html#episodes">All episodes</a>
+        <a class="btn btn-yellow" id="podbean-link2" href="https://hotbutton.podbean.com/" target="_blank" rel="noopener" hidden>Open on Podbean</a>
+        <a class="btn btn-dark" href="episodes.html">All episodes</a>
       </div>
     </div>
   </div>
@@ -203,36 +185,7 @@ footer .totop:hover strong{color:var(--white)}
 </section>
 </main>
 
-<div class="stripe" aria-hidden="true"></div>
-
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <div class="foot-groups">
-        <div class="link-group">
-          <div class="group-label">Listen</div>
-          <div class="logo-row">
-          <a class="logo-tile" data-logo="apple-podcasts" href="https://podcasts.apple.com/us/podcast/hot-button/id1442963939" target="_blank" rel="noopener" aria-label="Apple Podcasts" title="Apple Podcasts"><img alt=""><span class="logo-name">Apple Podcasts</span></a>
-          <a class="logo-tile" data-logo="spotify" href="https://open.spotify.com/show/4jkujORG04LBpAP2Fp2qnE" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><img alt=""><span class="logo-name">Spotify</span></a>
-          <a class="logo-tile" data-logo="youtube" href="https://www.youtube.com/channel/UCA81VoFvgVcnvHvsCK2SN3Q" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><img alt=""><span class="logo-name">YouTube</span></a>
-          <a class="logo-tile" data-logo="podbean" href="https://hotbutton.podbean.com" target="_blank" rel="noopener" aria-label="Podbean" title="Podbean"><img alt=""><span class="logo-name">Podbean</span></a>
-          <a class="logo-tile" data-logo="rss" href="https://feed.podbean.com/hotbutton/feed.xml" target="_blank" rel="noopener" aria-label="RSS" title="RSS"><img alt=""><span class="logo-name">RSS</span></a>
-          </div>
-        </div>
-        <div class="link-group">
-          <div class="group-label">Follow</div>
-          <div class="logo-row">
-          <a class="logo-tile" data-logo="twitter" href="https://x.com/HotButtonCast" target="_blank" rel="noopener" aria-label="Twitter" title="Twitter"><img alt=""><span class="logo-name">Twitter</span></a>
-          <a class="logo-tile" data-logo="facebook" href="https://www.facebook.com/hotbuttoncast" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img alt=""><span class="logo-name">Facebook</span></a>
-          <a class="logo-tile" data-logo="instagram" href="https://www.instagram.com/hotbuttoncast" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><img alt=""><span class="logo-name">Instagram</span></a>
-          </div>
-        </div>
-      </div>
-      <a class="totop" href="#menu"><strong>BACK TO TOP</strong></a>
-    </div>
-    <div class="copy">&copy; <span id="yr">2026</span> Hot Button. All rights reserved.</div>
-  </div>
-</footer>
+<div id="site-footer"></div>
 
 <script>
 (function () {
@@ -292,10 +245,28 @@ footer .totop:hover strong{color:var(--white)}
   audio.addEventListener('loadedmetadata', paintSeek);
   audio.addEventListener('durationchange', paintSeek);
   $('back15').addEventListener('click', function () { audio.currentTime = Math.max(0, audio.currentTime - 15); });
-  $('fwd30').addEventListener('click', function () {
-    var d = isFinite(audio.duration) ? audio.duration : audio.currentTime + 30;
-    audio.currentTime = Math.min(d, audio.currentTime + 30);
+  $('fwd15').addEventListener('click', function () {
+    var d = isFinite(audio.duration) ? audio.duration : audio.currentTime + 15;
+    audio.currentTime = Math.min(d, audio.currentTime + 15);
   });
+  var volEl = $('vol'), muteEl = $('mute');
+  function paintVol() {
+    volEl.style.setProperty('--p', (audio.muted ? 0 : audio.volume * 100) + '%');
+    volEl.value = audio.muted ? 0 : Math.round(audio.volume * 100);
+    muteEl.classList.toggle('muted', audio.muted || audio.volume === 0);
+    muteEl.setAttribute('aria-pressed', audio.muted ? 'true' : 'false');
+  }
+  volEl.addEventListener('input', function () {
+    audio.volume = volEl.value / 100;
+    audio.muted = audio.volume === 0;
+    paintVol();
+  });
+  muteEl.addEventListener('click', function () {
+    if (audio.muted || audio.volume === 0) { audio.muted = false; if (audio.volume === 0) audio.volume = 0.5; }
+    else audio.muted = true;
+    paintVol();
+  });
+  paintVol();
   $('speed').addEventListener('click', function () {
     speedIdx = (speedIdx + 1) % speeds.length;
     audio.playbackRate = speeds[speedIdx];
@@ -314,9 +285,9 @@ footer .totop:hover strong{color:var(--white)}
   function showAudio(url) {
     if (url) {
       if (audio.getAttribute('src') !== url) audio.src = url;
-      player.hidden = false; $('nolisten').hidden = true;
+      player.hidden = false; $('nolisten').hidden = true; $('podbean-link2').hidden = true;
     } else {
-      player.hidden = true; $('nolisten').hidden = false;
+      player.hidden = true; $('nolisten').hidden = false; $('podbean-link2').hidden = false;
     }
   }
 
@@ -383,6 +354,7 @@ footer .totop:hover strong{color:var(--white)}
     if (art.getAttribute('src') === CHANNEL_ART || !art.getAttribute('src') || !shown) art.src = src;
     art.onerror = function () { if (art.src !== CHANNEL_ART) art.src = CHANNEL_ART; };
     $('podbean-link').href = ep.link;
+    $('podbean-link2').href = ep.link;
     showAudio(ep.audio);
     showDesc(ep.description);
     neighbor($('newer'), list[i - 1]);
@@ -441,23 +413,5 @@ footer .totop:hover strong{color:var(--white)}
     .catch(function () { /* the browser may block reading the feed; the saved list stays */ });
 })();
 </script>
-<script>
-// Loads logos/<name>.svg, then logos/<name>.png. If neither exists, the tile shows the service name.
-(function () {
-  document.querySelectorAll('.logo-tile').forEach(function (tile) {
-    var key = tile.getAttribute('data-logo');
-    var img = tile.querySelector('img');
-    var tries = ['logos/' + key + '.svg', 'logos/' + key + '.png'];
-    function next() {
-      if (!tries.length) return;
-      img.src = tries.shift();
-    }
-    img.addEventListener('load', function () { tile.classList.add('ok'); });
-    img.addEventListener('error', next);
-    next();
-  });
-})();
-</script>
-<script>(function(){var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();})();</script>
 </body>
 </html>

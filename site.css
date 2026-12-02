@@ -1,0 +1,34 @@
+/* Shared styles: menu bar, footer, logo tiles, hazard stripe. Edit here to change them on every page. */
+.nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.brand{display:flex;align-items:center;gap:14px;min-height:44px}
+.brand img{height:48px;width:auto;display:block}
+.brand span{font-family:var(--display);font-size:24px;letter-spacing:.04em;font-weight:900;color:var(--yellow)}
+.nav-links{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:600;font-size:15px;font-family:var(--pixel)}
+.nav-links a{padding:12px 0}
+.nav-links a:hover{color:var(--yellow)}
+.nav-links a.current{color:var(--yellow);cursor:default}
+
+.stripe{height:24px;border-top:4px solid var(--black);border-bottom:4px solid var(--black);background:repeating-linear-gradient(135deg,var(--black) 0 18px,var(--yellow) 18px 36px)}
+
+.group-label{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.link-group{display:flex;flex-direction:column;gap:10px}
+.logo-row{display:flex;flex-wrap:wrap;gap:12px}
+.logo-tile{display:flex;align-items:center;justify-content:center;height:64px;min-width:64px;padding:10px 14px;background:var(--black);border:3px solid var(--black)}
+.logo-tile:hover{background:var(--black);border-color:var(--yellow)}
+.logo-tile img{display:none;height:38px;width:auto;max-width:120px}
+.logo-tile.ok img{display:block}
+.logo-tile .logo-name{font-family:var(--pixel);font-weight:700;font-size:14px;color:var(--white)}
+.logo-tile.ok .logo-name{display:none}
+
+footer{background:var(--black);color:var(--white);font-size:14px}
+footer .wrap{display:flex;flex-direction:column;gap:28px;padding-block:40px 32px}
+.foot-top{display:flex;flex-wrap:wrap;gap:32px 48px;align-items:flex-start;justify-content:space-between}
+.foot-groups{display:flex;flex-wrap:wrap;gap:24px 48px}
+footer .logo-tile .logo-name{color:var(--white)}
+footer .totop strong{font-family:var(--display);font-weight:700;font-size:18px;color:var(--yellow)}
+footer .totop:hover strong{color:var(--white)}
+.foot-bottom{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between;border-top:2px solid #333;padding-top:20px}
+.copy{font-family:var(--pixel);font-size:13px;font-weight:600;color:#bdbdbd}
+.foot-logo{display:block;flex:none;margin-left:auto}
+.foot-logo img{display:block;height:64px;width:auto}
