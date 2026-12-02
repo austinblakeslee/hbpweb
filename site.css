@@ -7,9 +7,9 @@
   --black:#171717;
   --grey:#3a3a3a;
   --cream:#fff4c2;
-  --display:'Libre Franklin',Georgia,'Times New Roman',serif;
-  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --pixel:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Inter',Georgia,'Times New Roman',sans-serif;
+  --body:'Arvo',Georgia,'Times New Roman',serif;
+  --pixel:'Fira Code',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 
 /*Basic Style*/
