@@ -32,7 +32,7 @@
   }
 
   var header = '<header class="nav" id="menu"><div class="wrap">' +
-    '<a class="brand" href="index.html"><img src="' + LOGO + '" alt="' + SITE_NAME + ' logo"><span>' + SITE_NAME.toUpperCase() + '</span></a>' +
+    '<a class="brand" href="index.html"><img src="' + LOGO + '" alt="' + SITE_NAME + ' logo"><span>' + SITE_NAME + '</span></a>' +
     '<nav class="nav-links" aria-label="Main">' +
     NAV.map(function (n) {
       return n.id === page ? '<a class="current" aria-current="page">' + n.label + '</a>' : '<a href="' + n.href + '">' + n.label + '</a>';
