@@ -64,7 +64,7 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5v
 /*Social Logo Style*/
 .group-label{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
 .link-group{display:flex;flex-direction:column;gap:10px}
-.logo-row{display:flex;flex-wrap:wrap;gap:12px}
+.logo-row{display:flex;flex-wrap:wrap;gap:2px}
 .logo-tile{display:flex;align-items:center;justify-content:center;height:64px;min-width:64px;padding:10px 14px;background:var(--black);border:3px solid var(--black)}
 .logo-tile:hover{background:var(--black);border-color:var(--black)}
 .logo-tile img{display:none;height:38px;width:auto;max-width:120px}
