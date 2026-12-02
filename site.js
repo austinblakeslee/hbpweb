@@ -46,7 +46,7 @@
     '<div class="link-group"><div class="group-label">Follow</div><div class="logo-row">' + tiles(FOLLOW) + '</div></div>' +
     '</div><a class="totop" href="#menu"><strong>BACK TO TOP</strong></a></div>' +
     '<div class="foot-bottom">' +
-    '<div class="copy">&copy; <span id="yr">' + new Date().getFullYear() + '</span> ' + SITE_NAME + '. All rights reserved.</div>' +
+    '<div class="copy">&copy; <span id="yr">' + new Date().getFullYear() + '</span> ' + SITE_NAME + '.<br>All rights reserved.</div>' +
     '<a class="foot-logo" href="index.html" aria-label="' + SITE_NAME + ' home"><img src="' + LOGO + '" alt="' + SITE_NAME + ' logo"></a>' +
     '</div></div></footer>';
 
