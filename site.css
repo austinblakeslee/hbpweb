@@ -9,6 +9,7 @@
   --cream:#fff4c2;
   --display:'Inter',Georgia,'Times New Roman',sans-serif;
   --body:'Arvo',Georgia,'Times New Roman',serif;
+  --btn-radius:14px;
   --pixel:'Fira Code',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 
@@ -16,11 +17,34 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font-family:var(--body);background:var(--white);color:var(--black);-webkit-text-size-adjust:100%;min-height:100vh;display:flex;flex-direction:column}
 main{flex:1}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .wrap{max-width:1500px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/*Headings (sizes are set per page where they differ)*/
+h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;text-wrap:balance;color:var(--yellow)}
+h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5vw,48px);line-height:1;text-wrap:balance;color:var(--red)}
+
+/*Black hero band (home, episodes, episode pages)*/
+.hero{background:var(--black);color:var(--white)}
+
+/*Episode tag label (padding is set per page)*/
+.tag{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:var(--white)}
+
+/*Red stat box (home and about)*/
+.hero-logo{flex:1 1 320px;min-width:0;display:flex;justify-content:center}
+.hero-stat{width:100%;max-width:440px;background:var(--red);border:5px solid var(--yellow);box-shadow:12px 12px 0 var(--black);padding:36px;display:flex;flex-direction:column;gap:14px}
+.hero-stat .label{font-family:var(--pixel);font-size:11px;line-height:1.7;color:var(--yellow);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero-stat .num{font-family:var(--display);font-weight:700;font-size:clamp(72px,12vw,140px);line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
+.hero-logo .hero-stat p{margin:0;font-size:18px;line-height:1.5;color:var(--yellow)}
+
+/*About text block (home and about)*/
+.about .wrap{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center;padding-block:88px}
+.about-copy{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.about .big{font-size:20px}
 
 /*Menu Bar Style*/
 .nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
@@ -69,13 +93,40 @@ footer .totop:hover strong{color:var(--white)}
 .suggest .addr{font-family:var(--pixel);font-weight:700;font-size:17px;color:var(--black);border-bottom:3px solid var(--black)}
 .suggest .addr:hover{background:var(--black);color:var(--yellow)}
 
-/*Button Style*/
+/*Button Style: soft rounded corners; on hover the --fill color slides in from the left. Radius is --btn-radius at the top of this file. */
+.btn,.ctl,.bigplay,.arrows button,.pg,.chip,.row-go{position:relative;isolation:isolate;overflow:hidden;--fill:var(--red);transition:color .3s ease,border-color .3s ease}
+.btn::before,.ctl::before,.bigplay::before,.arrows button::before,.pg::before,.chip::before,.row-go::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transform:scaleX(0);transform-origin:left center;transition:transform .3s ease;pointer-events:none}
+.btn:hover::before,.ctl:hover::before,.bigplay:hover::before,.arrows button:hover::before,.pg:hover::before,.chip:hover::before,.row:hover .row-go::before{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.btn,.ctl,.bigplay,.arrows button,.pg,.chip,.row-go,.btn::before,.ctl::before,.bigplay::before,.arrows button::before,.pg::before,.chip::before,.row-go::before{transition:none}}
 .btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;font-family:var(--pixel);font-weight:700;font-size:16px;letter-spacing:.02em;border:3px solid var(--black)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;font-family:var(--pixel);font-weight:700;font-size:16px;letter-spacing:.02em;border:3px solid var(--black);border-radius:var(--btn-radius)}
 .btn-dark{background:var(--black);color:var(--yellow);border-color:var(--white)}
-.btn-dark:hover{background:var(--red);border-color:var(--yellow)}
+.btn-dark:hover{border-color:var(--yellow)}
 .btn-light{background:var(--yellow);border-color:var(--black);color:var(--black)}
-.btn-light:hover{background:var(--red);color:var(--yellow);border-color:var(--yellow)}
+.btn-light:hover{color:var(--yellow);border-color:var(--yellow)}
 .btn-yellow{background:var(--black);color:var(--yellow);border-color:var(--white)}
-.btn-yellow:hover{background:var(--red); border-color:var(--white)}
 
+/*Player buttons (episode page)*/
+.ctl{--fill:var(--white);border-radius:var(--btn-radius);height:56px;min-width:56px;padding:0 14px;background:var(--yellow);color:var(--black);border:4px solid var(--black);outline:3px solid var(--white);font-family:var(--pixel);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bigplay{--fill:var(--white);border-radius:22px;width:80px;height:80px;background:var(--yellow);border:4px solid var(--black);outline:3px solid var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.bigplay .i-pause{display:none}
+.player.playing .bigplay .i-pause{display:block}
+.player.playing .bigplay .i-play{display:none}
+.vbtn{padding:0;width:56px;flex:none}
+.vbtn .x{display:none}
+.vbtn.muted .waves{display:none}
+.vbtn.muted .x{display:inline}
+.player .btn-yellow{--fill:var(--white);background:var(--yellow);color:var(--black);border:4px solid var(--black);outline:3px solid var(--white)}
+.player .btn-yellow:hover{border-color:var(--black)}
+
+/*Carousel arrow buttons (home page)*/
+.arrows{display:flex;gap:12px}
+.arrows button{border-radius:var(--btn-radius);width:56px;height:56px;padding:0;background:var(--black);border:3px solid var(--black);cursor:pointer;display:flex;align-items:center;justify-content:center}
+
+/*Page number and clear buttons (episodes page)*/
+.pg{--fill:var(--yellow);border-radius:var(--btn-radius);min-width:48px;height:48px;padding:0 14px;background:var(--white);color:var(--black);border:3px solid var(--black);font-family:var(--pixel);font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.pg[aria-current="page"]{background:var(--black);color:var(--yellow);cursor:default}
+.pg[disabled]{opacity:.35;cursor:default}
+.pg[disabled]:hover::before,.pg[aria-current="page"]:hover::before{transform:scaleX(0)}
+.gap{font-family:var(--pixel);font-weight:700;padding:0 4px}
+.chip{--fill:var(--yellow);border-radius:var(--btn-radius);height:44px;padding:0 16px;background:var(--white);color:var(--black);border:3px solid var(--black);font-family:var(--pixel);font-weight:700;font-size:14px;cursor:pointer}

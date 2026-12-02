@@ -24,23 +24,14 @@
 /* page header */
 .page-head{background:var(--black);color:var(--white)}
 .page-head .wrap{padding-block:56px 64px}
-h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;font-size:clamp(40px,7vw,88px);line-height:.98;color:var(--yellow);text-wrap:balance}
+h1{font-size:clamp(40px,7vw,88px);line-height:.98}
 
 /* about */
 .about{background:var(--white);color:var(--black)}
-.about .wrap{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center;padding-block:88px}
-.about-copy{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .about p{margin:0;line-height:1.6;color:var(--black)}
-.about .big{font-size:20px}
 .handle{color:var(--red);font-weight:700;border-bottom:3px solid var(--yellow);font-family:var(--pixel)}
 .handle:hover{background:var(--yellow);color:var(--black)}
-.hero-logo{flex:1 1 320px;min-width:0;display:flex;justify-content:center}
-.hero-stat{width:100%;max-width:440px;background:var(--red);border:5px solid var(--yellow);box-shadow:12px 12px 0 var(--black);padding:36px;display:flex;flex-direction:column;gap:14px}
-.hero-stat .label{font-family:var(--pixel);font-size:11px;line-height:1.7;color:var(--yellow);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.hero-stat .num{font-family:var(--display);font-weight:700;font-size:clamp(72px,12vw,140px);line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
-.hero-stat p{margin:0;font-size:18px;line-height:1.5;color:var(--yellow)}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 </style>
 </head>
@@ -72,6 +63,7 @@ h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;fon
     </div>
   </div>
 </section>
+<div class="stripe" aria-hidden="true"></div>
 <section class="suggest" id="suggest">
   <div class="wrap">
     <h2>Got a topic for us?</h2>

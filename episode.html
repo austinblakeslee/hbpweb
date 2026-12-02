@@ -22,26 +22,18 @@
 <link rel="stylesheet" href="site.css">
 <style>
 /* player hero */
-.hero{background:var(--black);color:var(--white)}
 .hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:56px 72px}
 .ep-art{flex:0 1 440px;width:100%;max-width:440px;min-width:0;border:5px solid var(--yellow);box-shadow:12px 12px 0 var(--red);background:var(--red)}
 .ep-art img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .ep-main{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
 .meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.tag{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--red);color:var(--white);padding:8px 10px}
+.tag{padding:8px 10px}
 .ep-date{font-family:var(--pixel);font-size:14px;font-weight:600;color:var(--white)}
-h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;font-size:clamp(30px,4.6vw,60px);line-height:1.05;text-wrap:balance;color:var(--yellow);overflow-wrap:anywhere}
+h1{font-size:clamp(30px,4.6vw,60px);line-height:1.05;overflow-wrap:anywhere}
 
 .player{background:var(--red);color:var(--white);border:4px solid var(--yellow);padding:24px;display:flex;flex-direction:column;gap:20px;max-width:720px}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .skips{display:flex;flex-wrap:wrap;gap:12px;margin-left:auto}
-.ctl{height:56px;min-width:56px;padding:0 14px;background:var(--black);color:var(--yellow);border:3px solid var(--white);font-family:var(--pixel);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.ctl:hover{background:var(--yellow);color:var(--black);border-color:var(--black)}
-.bigplay{width:80px;height:80px;background:var(--yellow);border:4px solid var(--black);outline:3px solid var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
-.bigplay:hover{background:var(--white)}
-.bigplay .i-pause{display:none}
-.player.playing .bigplay .i-pause{display:block}
-.player.playing .bigplay .i-play{display:none}
 .scrub{display:flex;align-items:center;gap:14px;font-family:var(--pixel);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .scrub span{flex:none;min-width:46px}
 .scrub span:last-child{text-align:right}
@@ -53,16 +45,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:22px;background:var(--yell
 .bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .vol{display:flex;align-items:center;gap:12px;flex:1 1 220px;max-width:340px}
 .vol input{flex:1}
-.vbtn{padding:0;width:56px;flex:none}
-.vbtn .x{display:none}
-.vbtn.muted .waves{display:none}
-.vbtn.muted .x{display:inline}
-.player .btn-yellow:hover{background:var(--black);color:var(--yellow);border-color:var(--black)}
 .nolisten{margin:0;font-size:18px;line-height:1.5;max-width:560px}
 
 /* keep listening */
 .more .wrap{padding-block:72px;display:flex;flex-direction:column;gap:32px}
-h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5vw,48px);line-height:1;color:var(--red)}
 .pn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
 .pn a{display:flex;flex-direction:column;gap:10px;padding:24px;border:4px solid var(--black);box-shadow:8px 8px 0 var(--yellow);background:var(--white);min-width:0}
 .pn a:hover{background:var(--cream)}
@@ -70,7 +56,6 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5v
 .pn .t{font-weight:700;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
 .pn .d{font-family:var(--pixel);font-size:13px;font-weight:600;color:var(--grey)}
 
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* footer */
 /* description */
 .desc .wrap{padding-block:64px 8px}
@@ -130,7 +115,7 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5v
 
       <div class="btns">
         <a class="btn btn-yellow" id="podbean-link2" href="https://hotbutton.podbean.com/" target="_blank" rel="noopener" hidden>Open on Podbean</a>
-        <a class="btn btn-dark" href="episodes.html">All episodes</a>
+        <a class="btn btn-yellow" href="episodes.html">All episodes</a>
       </div>
     </div>
   </div>
