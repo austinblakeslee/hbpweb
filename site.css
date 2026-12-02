@@ -1,4 +1,17 @@
 /* Shared styles: menu bar, footer, logo tiles, hazard stripe. Edit here to change them on every page. */
+:root{
+  --red:#9f0004;
+  --yellow:#ffd21f;
+  --white:#ffffff;
+  --darkblack:#0d0d0d;
+  --black:#171717;
+  --grey:#3a3a3a;
+  --cream:#fff4c2;
+  --display:'Libre Franklin',Georgia,'Times New Roman',serif;
+  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --pixel:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
 .nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
 .nav .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
 .brand{display:flex;align-items:center;gap:14px;min-height:44px}
@@ -9,7 +22,7 @@
 .nav-links a:hover{color:var(--yellow)}
 .nav-links a.current{color:var(--yellow);cursor:default}
 
-.stripe{height:24px;border-top:4px solid var(--black);border-bottom:4px solid var(--black);background:repeating-linear-gradient(135deg,var(--black) 0 18px,var(--yellow) 18px 36px)}
+.stripe{height:24px;border-top:4px solid var(--black);border-bottom:4px solid var(--black);background:repeating-linear-gradient(135deg,var(--darkblack) 0 18px,var(--yellow) 18px 36px)}
 
 .group-label{font-family:var(--pixel);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
 .link-group{display:flex;flex-direction:column;gap:10px}

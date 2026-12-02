@@ -42,7 +42,7 @@
   var footer = '<div class="stripe" aria-hidden="true"></div>' +
     '<footer><div class="wrap">' +
     '<div class="foot-top"><div class="foot-groups">' +
-    '<div class="link-group"><div class="group-label">Listen</div><div class="logo-row">' + tiles(LISTEN) + '</div></div>' +
+    '<div class="link-group"><div class="group-label">Listen & Subscribe</div><div class="logo-row">' + tiles(LISTEN) + '</div></div>' +
     '<div class="link-group"><div class="group-label">Follow</div><div class="logo-row">' + tiles(FOLLOW) + '</div></div>' +
     '</div><a class="totop" href="#menu"><strong>BACK TO TOP</strong></a></div>' +
     '<div class="foot-bottom">' +
