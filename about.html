@@ -21,18 +21,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600;700&family=Libre+Franklin:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--body);background:var(--white);color:var(--black);-webkit-text-size-adjust:100%;min-height:100vh;display:flex;flex-direction:column}
-main{flex:1}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.wrap{max-width:1500px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-
-/* nav (same as the other pages) */
-
 /* page header */
 .page-head{background:var(--black);color:var(--white)}
 .page-head .wrap{padding-block:56px 64px}
@@ -52,23 +40,8 @@ h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;fon
 .hero-stat .num{font-family:var(--display);font-weight:700;font-size:clamp(72px,12vw,140px);line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
 .hero-stat p{margin:0;font-size:18px;line-height:1.5;color:var(--yellow)}
 
-
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* footer */
-/* suggest a topic */
-.suggest{background:var(--yellow);color:var(--black)}
-.suggest .wrap{display:flex;flex-direction:column;gap:24px;padding-block:72px}
-.suggest h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5vw,48px);line-height:1;color:var(--black);text-wrap:balance}
-.suggest p{margin:0;font-size:20px;line-height:1.55;max-width:1500px}
-.suggest .biz{font-family:var(--pixel);font-weight:600;font-size:17px}
-.suggest .addr{font-family:var(--pixel);font-weight:700;font-size:17px;color:var(--black);border-bottom:3px solid var(--black)}
-.suggest .addr:hover{background:var(--black);color:var(--yellow)}
-.btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;font-family:var(--pixel);font-weight:700;font-size:16px;letter-spacing:.02em;border:3px solid var(--black)}
-.btn-dark{background:var(--black);color:var(--yellow);border-color:var(--white)}
-.btn-dark:hover{background:var(--red);border-color:var(--yellow)}
-.btn-yellow{background:var(--black);color:var(--yellow);border-color:var(--white)}
-.btn-yellow:hover{background:var(--red); border-color:var(--white)}
+
 </style>
 </head>
 <body data-page="about">
@@ -87,12 +60,12 @@ h1{margin:0;font-family:var(--display);font-weight:900;letter-spacing:-.01em;fon
 <section class="about" id="about">
   <div class="wrap">
     <div class="about-copy">
-      <p class="big">Hot Button is a podcast about video game industry and culture. <br><br>Each episode digs into development stories, controversies, moments in gaming history, and more.<br><br>We also have commentaries so you can watch along to video game movies with us, before we tell you their history. <br><br> And tune in once a year to hear about our favorite games of the year.</p>
+      <p class="big">Started in 2018, Hot Button is a podcast about video game industry and culture. <br><br>Each episode digs into development stories, controversies, moments in gaming history, and more.<br><br>We also have commentaries so you can watch along to video game movies with us, before we tell you their history. <br><br> And tune in once a year to hear about our favorite games of the year.</p>
       <p class="big">Hosted by Randall Beatrice (<a class="handle" href="https://x.com/RestartRandy">@RestartRandy</a>) and Austin Blakeslee (<a class="handle" href="https://x.com/austinblakeslee">@austinblakeslee</a>).</p>
     </div>
 	<div class="hero-logo">
       <div class="hero-stat">
-        <div class="label">EPISODE ARCHIVE</div>
+        <div class="label">SINCE 2018...</div>
         <div class="num" id="stat-num">126</div>
         <p>numbered episodes and counting, plus movie commentaries, Game of the Year deliberations, and more!</p>
       </div>

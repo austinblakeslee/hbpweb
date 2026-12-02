@@ -21,27 +21,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600;700&family=Libre+Franklin:wght@600;700&display=swap">
 <link rel="stylesheet" href="site.css">
 <style>
-:root{
-  --red:#d7191f;
-  --yellow:#ffd21f;
-  --white:#ffffff;
-  --black:#0d0d0d;
-  --grey:#3a3a3a;
-  --cream:#fff4c2;
-  --display:'Libre Franklin',Georgia,'Times New Roman',serif;
-  --body:'Source Serif 4',Georgia,'Times New Roman',serif;
-  --pixel:'Libre Franklin',system-ui,-apple-system,'Segoe UI',sans-serif;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--body);background:var(--white);color:var(--black);-webkit-text-size-adjust:100%}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
-.wrap{max-width:1500px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-
-/* nav (same as the home page) */
-
 /* player hero */
 .hero{background:var(--black);color:var(--white)}
 .hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:56px 72px}
@@ -80,14 +59,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:22px;background:var(--yell
 .vbtn.muted .x{display:inline}
 .player .btn-yellow:hover{background:var(--black);color:var(--yellow);border-color:var(--black)}
 .nolisten{margin:0;font-size:18px;line-height:1.5;max-width:560px}
-
-.btns{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:16px 28px;font-family:var(--pixel);font-weight:700;font-size:16px;letter-spacing:.02em;border:3px solid var(--black)}
-.btn-dark{background:var(--black);color:var(--yellow);border-color:var(--white)}
-.btn-dark:hover{background:var(--red);border-color:var(--yellow)}
-.btn-yellow{background:var(--yellow);border-color:var(--black);color:var(--black)}
-.btn-yellow:hover{background:var(--red);color:var(--yellow);border-color:var(--yellow)}
-
 
 /* keep listening */
 .more .wrap{padding-block:72px;display:flex;flex-direction:column;gap:32px}
