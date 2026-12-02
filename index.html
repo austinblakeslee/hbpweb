@@ -18,16 +18,25 @@
 <link rel="icon" href="logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Fira+Code:wght@300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
-/* hero */
-.hero .wrap{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:56px 88px}
-.hero-copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
-.eyebrow{font-family:var(--pixel);font-size:12px;line-height:1.6;color:var(--yellow);letter-spacing:.04em}
-h1{font-size:clamp(48px,8vw,104px);line-height:.96}
-h1 span{color:var(--red)}
-.lede{margin:0;font-size:22px;line-height:1.5;max-width:520px}
+/* Home hero: let the show name lead; keep the subscription links quiet and uncluttered. */
+.hero .wrap{display:grid;grid-template-columns:1fr;grid-template-areas:"copy" "links";gap:36px;align-items:center;padding-block:76px 72px}
+.hero-copy{grid-area:copy;min-width:0;display:flex;flex-direction:column;gap:22px;max-width:1500px}
+.hero h1{font-size:clamp(72px,11vw,150px);line-height:.82;max-width:100%}
+.hero h1 span{color:var(--red)}
+.hero h1 .podcast-word{color:var(--white)}
+.lede{margin:0;width:100%;max-width:none;font-size:clamp(19px,2.2vw,27px);line-height:1.45;color:#f1f1f1}
+.hero-kicker{margin:4px 0 0;font:700 12px/1.6 var(--pixel);letter-spacing:.16em;color:var(--yellow)}
+.hero .link-groups{grid-area:links;display:grid;grid-template-columns:1fr 1fr;gap:24px 40px;padding-top:26px;border-top:2px solid #454545}
+.hero .link-group{gap:12px}
+.hero .logo-row{gap:12px}
+.hero .logo-tile,.hero .logo-tile:hover{height:60px;min-width:60px;padding:8px 10px;background:transparent;border:0;box-shadow:none;transition:none}
+.hero .logo-tile:hover{background:transparent;border:0;box-shadow:none}
+.hero .logo-tile .logo-name{color:var(--white)!important}
+.hero .logo-tile:hover .logo-name{color:var(--white)!important}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;grid-template-areas:"copy" "links";gap:30px;padding-block:52px}.hero h1{font-size:clamp(64px,15vw,100px)}.hero .link-groups{grid-template-columns:1fr;gap:22px;padding-top:22px}}
 
 
 /* episodes */
@@ -39,14 +48,14 @@ h2{font-size:clamp(34px,5vw,56px)}
 #ep-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 14px 22px 4px;margin:0 -14px 0 -4px;min-width:0;scrollbar-color:var(--red) var(--white)}
 .card{display:block;position:relative;flex:none;width:min(320px,78vw);aspect-ratio:1/1;scroll-snap-align:start;background:var(--black);border:4px solid var(--black);box-shadow:8px 8px 0 var(--yellow);overflow:hidden;color:var(--white)}
 .card .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
-.card:hover .art{transform:scale(1.05)}
+.card:hover .art{transform:scale(1.02)}
 .shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.96) 0%,rgba(13,13,13,.82) 34%,rgba(13,13,13,0) 68%),linear-gradient(to bottom,rgba(13,13,13,.5) 0%,rgba(13,13,13,0) 22%);pointer-events:none}
 .card-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;pointer-events:none}
 .tag{padding:8px 10px}
 .date{font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--white);background:rgba(13,13,13,.82);padding:7px 9px}
 .card-title{position:absolute;left:0;right:0;bottom:0;padding:18px;font-weight:700;font-size:20px;line-height:1.25;overflow-wrap:anywhere;display:block;color:var(--white)}
 .card-title span{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.card:hover .card-title span{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px;text-underline-offset:4px}
+.card:hover .card-title span{color:var(--yellow);text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px;text-underline-offset:4px}
 
 /* about */
 .about{background:var(--black)}
@@ -75,9 +84,10 @@ h2{font-size:clamp(34px,5vw,56px)}
 <section class="hero" id="top">
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Hot <span>Button</span> Podcast</h1>
+      <h1>Hot <span>Button</span> <span class="podcast-word">Podcast</span></h1>
       <p class="lede">Chronicling strange and interesting stories in the world of video games.</p>
-      <div class="link-groups">
+    </div>
+  <div class="link-groups">
         <div class="link-group">
           <div class="group-label">Listen & Subscribe</div>
           <div class="logo-row">
@@ -97,8 +107,6 @@ h2{font-size:clamp(34px,5vw,56px)}
           </div>
         </div>
       </div>
-    </div>
-    <div class="about-logo"><img src="art.png" alt="Hot Button logo: a big red arcade button on a gray base with black and yellow hazard stripes"></div>
   </div>
 </section>
 

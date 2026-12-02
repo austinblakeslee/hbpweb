@@ -7,10 +7,10 @@
   --black:#171717;
   --grey:#3a3a3a;
   --cream:#fff4c2;
-  --display:'Inter',Georgia,'Times New Roman',sans-serif;
-  --body:'Arvo',Georgia,'Times New Roman',serif;
+  --display:'Barlow Condensed',Impact,'Arial Narrow',sans-serif;
+  --body:'Inter',Arial,sans-serif;
   --btn-radius:14px;
-  --pixel:'Fira Code',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --pixel:'IBM Plex Mono',ui-monospace,monospace;
 }
 
 /*Basic Style*/
@@ -40,6 +40,7 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5v
 .hero-stat .label{font-family:var(--pixel);font-size:11px;line-height:1.7;color:var(--yellow);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .hero-stat .num{font-family:var(--display);font-weight:700;font-size:clamp(72px,12vw,140px);line-height:1;color:var(--white);font-variant-numeric:tabular-nums}
 .hero-logo .hero-stat p{margin:0;font-size:18px;line-height:1.5;color:var(--yellow)}
+
 
 /*About text block (home and about)*/
 .about .wrap{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center;padding-block:88px}
@@ -108,6 +109,7 @@ footer .totop:hover strong{color:var(--white)}
 
 /*Player buttons (episode page)*/
 .ctl{--fill:var(--white);border-radius:var(--btn-radius);height:56px;min-width:56px;padding:0 14px;background:var(--yellow);color:var(--black);border:4px solid var(--black);outline:3px solid var(--white);font-family:var(--pixel);font-weight:700;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+
 .bigplay{--fill:var(--white);border-radius:22px;width:80px;height:80px;background:var(--yellow);border:4px solid var(--black);outline:3px solid var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .bigplay .i-pause{display:none}
 .player.playing .bigplay .i-pause{display:block}
@@ -130,3 +132,129 @@ footer .totop:hover strong{color:var(--white)}
 .pg[disabled]:hover::before,.pg[aria-current="page"]:hover::before{transform:scaleX(0)}
 .gap{font-family:var(--pixel);font-weight:700;padding:0 4px}
 .chip{--fill:var(--yellow);border-radius:var(--btn-radius);height:44px;padding:0 16px;background:var(--white);color:var(--black);border:3px solid var(--black);font-family:var(--pixel);font-weight:700;font-size:14px;cursor:pointer}
+
+/* Image-based 15-second skip controls */
+.skip-ctl{padding:0;width:56px;min-width:56px}
+.skip-ctl img{display:block;width:42px;height:42px;object-fit:contain}
+
+/* Site-wide visual language: carry the episode player's sharp arcade styling
+   through the rest of the site. */
+:root{
+  --btn-radius:0px;
+  --site-shadow:10px 10px 0 var(--red);
+}
+
+/* Keep the site's major cards and controls square and graphic. */
+.hero-stat,
+.logo-tile,
+.btn,
+.arrows button,
+.pg,
+.chip,
+.row-go{
+  border-radius:0!important;
+}
+
+.hero-stat{
+  border-color:var(--yellow);
+  box-shadow:10px 10px 0 var(--black);
+}
+
+.btn,
+.btn-dark,
+.btn-light,
+.btn-yellow{
+  border-width:3px;
+  box-shadow:6px 6px 0 var(--red);
+}
+
+.btn:hover,
+.btn-dark:hover,
+.btn-light:hover,
+.btn-yellow:hover{
+  box-shadow:8px 8px 0 var(--red);
+}
+
+/* The navigation should read as a strong branded bar rather than a soft UI. */
+.nav{
+  border-bottom:4px solid var(--yellow);
+}
+.nav .wrap{padding-block:12px}
+.nav-links a{font-weight:700;letter-spacing:.02em}
+
+/* Replace softer list rows with compact, outlined arcade cards. */
+.row{
+  margin-bottom:14px;
+  padding:14px;
+  border:3px solid var(--black);
+  background:var(--white);
+  box-shadow:6px 6px 0 var(--red);
+}
+.row:hover{
+  background:var(--cream);
+  border-color:var(--yellow);
+}
+.row img{
+  border:3px solid var(--yellow);
+}
+.row-go{
+  border:3px solid var(--yellow)!important;
+  box-shadow:none;
+}
+
+/* Make page headers feel like the player: black field, yellow title, red accent. */
+.page-head{
+  border-bottom:5px solid var(--yellow);
+}
+
+/* About/stat cards use the same yellow-outline + red-shadow treatment. */
+.about-copy{
+  position:relative;
+}
+.about-copy p.big{
+  border-left:5px solid var(--red);
+  padding-left:24px;
+}
+
+/* Yellow sections become bold blocks with cleaner, squared spacing. */
+.suggest{
+  border-top:5px solid var(--black);
+  border-bottom:5px solid var(--black);
+}
+.suggest .btns{margin-top:4px}
+
+/* Use the site's yellow/red language for section headings and links. */
+h2{letter-spacing:-.01em}
+.handle,
+.suggest .addr,
+.desc-body a{
+  text-decoration-thickness:3px;
+  text-underline-offset:4px;
+}
+
+/* Footer separators echo the player outline instead of rounded-card styling. */
+.foot-bottom{border-top:3px solid var(--red)}
+
+/* Keep the episode page's existing player as the visual anchor while making
+   the surrounding action buttons and description feel like the same system. */
+.episode-actions .btn{
+  box-shadow:6px 6px 0 var(--red);
+}
+
+@media(max-width:760px){
+  .row{box-shadow:4px 4px 0 var(--red)}
+  .btn,.episode-actions .btn{box-shadow:4px 4px 0 var(--red)}
+}
+
+
+
+/* Final interaction polish: controls stay planted like the episode-page actions. */
+.btn,.ctl,.bigplay,.arrows button,.pg,.chip,.row-go{transform:none!important;transition:background-color .16s ease,color .16s ease,border-color .16s ease!important}
+.btn::before,.ctl::before,.bigplay::before,.arrows button::before,.pg::before,.chip::before,.row-go::before{display:none!important;content:none!important}
+.btn:hover,.btn-dark:hover,.btn-light:hover,.btn-yellow:hover{transform:none!important;box-shadow:6px 6px 0 var(--red)!important}
+.btn-dark:hover,.btn-yellow:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.btn-light:hover{background:var(--black);color:var(--yellow);border-color:var(--black)}
+.arrows button:hover,.row-go:hover{background:var(--red);border-color:var(--yellow)}
+.pg:not([disabled]):not([aria-current="page"]):hover,.chip:hover{background:var(--yellow);color:var(--black);border-color:var(--black)}
+.logo-tile,.logo-tile:hover{transform:none!important}
+@media(max-width:760px){.btn,.episode-actions .btn{box-shadow:4px 4px 0 var(--red)!important}.btn:hover,.btn-dark:hover,.btn-light:hover,.btn-yellow:hover{box-shadow:4px 4px 0 var(--red)!important}}
