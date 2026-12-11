@@ -20,6 +20,8 @@
     { key: 'facebook', name: 'Facebook', href: 'https://www.facebook.com/hotbuttoncast' },
     { key: 'instagram', name: 'Instagram', href: 'https://www.instagram.com/hotbuttoncast' }
   ];
+  var TOPIC_FORM = 'https://forms.gle/N2KYedWy4iYANC5h9';   // the small button on the right of the menu bar
+  var TOPIC_LABEL = 'Suggest a topic';
   var SITE_NAME = 'Hot Button';
   var LOGO = 'logo.png';
 
@@ -37,7 +39,9 @@
     NAV.map(function (n) {
       return n.id === page ? '<a class="current" aria-current="page">' + n.label + '</a>' : '<a href="' + n.href + '">' + n.label + '</a>';
     }).join('') +
-    '</nav></div></header>';
+    '</nav>' +
+    '<a class="btn btn-yellow btn-sm nav-cta" href="' + TOPIC_FORM + '" target="_blank" rel="noopener">' + TOPIC_LABEL + '</a>' +
+    '</div></header>';
 
   var footer = '<div class="stripe" aria-hidden="true"></div>' +
     '<footer><div class="wrap">' +

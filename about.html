@@ -101,8 +101,7 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98}
 
 <script>
 // Keeps the episode count up to date from the episode list (and the live feed when the browser allows it).
-(function () {
-  /*var statEl = document.getElementById('stat-num');
+/*var statEl = document.getElementById('stat-num');
   function newest(list) {
     var n = 0;
     list.forEach(function (ep) {
@@ -126,7 +125,7 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98}
         });
     })
     .catch(function () {});
-})();*/
+*/
 fetch('episodes.json')
     .then(function (r) { return r.json(); })
     .then(function (eps) {

@@ -39,13 +39,14 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98}
 .tag{padding:6px 9px}
 .date{font-family:var(--pixel);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--grey)}
 .row-title{font-weight:700;font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.row-desc{margin:0;font-size:15px;line-height:1.5;color:var(--grey);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .row-go{flex:none;width:48px;height:48px;background:var(--black);display:flex;align-items:center;justify-content:center}
 .row-go{border-radius:var(--btn-radius)}
 
 /* pager */
 .pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
 
-@media (max-width:560px){.row{gap:14px}.row img{width:72px;height:72px}.row-go{display:none}.row-title{font-size:18px}}
+@media (max-width:560px){.row{gap:14px}.row img{width:72px;height:72px}.row-go{display:none}.row-title{font-size:18px}.row-desc{font-size:14px;-webkit-line-clamp:2}}
 /* search + filters */
 .tools{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
 .search{flex:1 1 320px;min-width:0}
@@ -153,14 +154,15 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98}
   function plain(html) {
     if (!html) return '';
     var d = document.createElement('div');
-    d.innerHTML = String(html).replace(/<(script|style)[\s\S]*?<\/\1>/gi, '');
-    return d.textContent || '';
+    d.innerHTML = String(html).replace(/<(script|style)[\s\S]*?<\/\1>/gi, '').replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi, ' $&');
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
   }
   function prep(data) {
     return data.map(function (ep) {
       var t = tagFor(ep.title);
       ep._t = t; ep._type = typeOf(t.tag);
-      ep._hay = (ep.title + ' ' + t.tag + ' ' + ep.date + ' ' + plain(ep.description)).toLowerCase();
+      ep._desc = plain(ep.description);
+      ep._hay = (ep.title + ' ' + t.tag + ' ' + ep.date + ' ' + ep._desc).toLowerCase();
       return ep;
     });
   }
@@ -218,6 +220,7 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98}
       meta.appendChild(tag); meta.appendChild(date);
       var title = document.createElement('div'); title.className = 'row-title'; title.textContent = t.title;
       main.appendChild(meta); main.appendChild(title);
+      if (ep._desc) { var desc = document.createElement('p'); desc.className = 'row-desc'; desc.textContent = ep._desc; main.appendChild(desc); }
       var go = document.createElement('span'); go.className = 'row-go'; go.setAttribute('aria-hidden', 'true');
       go.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 4 L17 12 L9 20" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="square"/></svg>';
       a.appendChild(img); a.appendChild(main); a.appendChild(go);

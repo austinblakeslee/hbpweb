@@ -49,7 +49,7 @@ h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.5v
 
 /*Menu Bar Style*/
 .nav{background:var(--red);color:var(--white);border-bottom:4px solid var(--yellow)}
-.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 36px;align-items:center;justify-content:flex-start;padding-block:10px}
 .brand{display:flex;align-items:center;gap:14px;min-height:44px}
 .brand img{height:48px;width:auto;display:block}
 .brand span{font-family:var(--display);font-size:32px;letter-spacing:.04em;font-weight:900;color:var(--yellow)}
@@ -180,6 +180,27 @@ footer .totop:hover strong{color:var(--white)}
   border-bottom:4px solid var(--yellow);
 }
 .nav .wrap{padding-block:12px}
+/* Menu links sit right next to the logo; the small Suggest a topic button is pushed to the right edge. */
+.nav-cta{margin-left:auto}
+.btn-sm{min-height:40px;padding:8px 18px;font-size:14px;border-width:2px}
+.nav .btn{--fill:var(--yellow)}
+.nav .btn:hover{color:var(--black);border-color:var(--yellow);box-shadow:none}
+@media (max-width:700px){
+  .nav-cta{order:2}
+  .nav-links{order:3;flex-basis:100%}
+}
+@media (max-width:560px){
+  .nav .wrap{gap:4px 12px}
+  .brand{gap:10px}
+  .brand img{height:40px}
+  .brand span{font-size:22px}
+  .nav-cta{padding:8px 12px;font-size:12px}
+}
+@media (max-width:380px){
+  .brand img{height:36px}
+  .brand span{font-size:19px}
+  .nav-cta{padding:8px 9px;font-size:11px;letter-spacing:0}
+}
 .nav-links a{font-weight:700;letter-spacing:.02em}
 
 /* Replace softer list rows with compact, outlined arcade cards. */
