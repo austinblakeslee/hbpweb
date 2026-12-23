@@ -5,6 +5,12 @@
   var NAV = [
     { id: 'home', label: 'Home', href: 'index.html' },
     { id: 'episodes', label: 'Episodes', href: 'episodes.html' },
+    { id: 'collections', label: 'Collections', href: 'collections.html', children: [
+      { id: 'series', label: 'Series', href: 'series.html' },
+      { id: 'multiparters', label: 'Multiparters', href: 'multiparters.html' },
+      { id: 'movies', label: 'Movie Commentaries', href: 'movies.html' },
+      { id: 'goty', label: 'Game of the Year', href: 'goty.html' }
+    ] },
     { id: 'about', label: 'About', href: 'about.html' }
   ];
   // key = file name in logos/ (logos/<key>.svg or .png); the name shows if no logo file exists
@@ -37,6 +43,13 @@
     '<a class="brand" href="index.html"><img src="' + LOGO + '" alt="' + SITE_NAME + ' logo"><span>' + SITE_NAME + '</span></a>' +
     '<nav class="nav-links" aria-label="Main">' +
     NAV.map(function (n) {
+      if (n.children) {
+        var inside = page === n.id || n.children.some(function (c) { return c.id === page; });
+        return '<div class="dd"><a class="dd-top' + (inside ? ' current' : '') + '" href="' + n.href + '" aria-haspopup="true">' + n.label + '</a><div class="dd-menu">' +
+          n.children.map(function (c) {
+            return c.id === page ? '<a class="current" aria-current="page">' + c.label + '</a>' : '<a href="' + c.href + '">' + c.label + '</a>';
+          }).join('') + '</div></div>';
+      }
       return n.id === page ? '<a class="current" aria-current="page">' + n.label + '</a>' : '<a href="' + n.href + '">' + n.label + '</a>';
     }).join('') +
     '</nav>' +
@@ -57,6 +70,15 @@
   // Menu bar goes in right where this script tag sits, so it never flashes in late.
   var me = document.currentScript;
   me.insertAdjacentHTML('beforebegin', header);
+
+  // Touch screens have no hover: the first tap on "Collections" opens the drop-down, a second tap follows the link.
+  var dd = document.querySelector('.nav-links .dd');
+  if (dd) {
+    dd.querySelector('.dd-top').addEventListener('click', function (e) {
+      if (window.matchMedia('(hover: none)').matches && !dd.classList.contains('open')) { e.preventDefault(); dd.classList.add('open'); }
+    });
+    document.addEventListener('click', function (e) { if (!dd.contains(e.target)) dd.classList.remove('open'); });
+  }
 
   function finish() {
     var slot = document.getElementById('site-footer');

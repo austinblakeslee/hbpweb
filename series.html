@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Series | Hot Button, the podcast about strange and interesting stories in the world of video games.">
+<title>Series | Hot Button</title>
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero .wrap{display:flex;flex-direction:column;gap:24px;padding-block:56px 64px}
+h1{font-size:clamp(40px,7vw,88px);line-height:.98}
+.lede{margin:0;font-size:20px;line-height:1.5;max-width:1500px}
+</style>
+</head>
+<body data-page="series">
+
+<script src="site.js"></script>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Series</h1>
+    <p class="lede">Episodes grouped by theme, from any year.</p>
+  </div>
+</section>
+
+<div class="stripe" aria-hidden="true"></div>
+
+<section class="group">
+  <div class="wrap">
+    <div class="acc" id="list" data-group="series"><p class="status">Loading...</p></div>
+  </div>
+</section>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="series-data.js"></script>
+<script src="groups.js"></script>
+</body>
+</html>

@@ -60,29 +60,6 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98}
       <p class="big">Started in 2018, Hot Button is a podcast about video game industry and culture. <br><br>Each episode digs into development stories, controversies, moments in gaming history, and more.<br><br>We also have commentaries so you can watch along to video game movies with us, before we tell you their history. <br><br> And tune in once a year to hear about our favorite games of the year. <br><br>Hosted by Randall Beatrice (<a class="handle" href="https://x.com/RestartRandy">@RestartRandy</a>) and Austin Blakeslee (<a class="handle" href="https://x.com/austinblakeslee">@austinblakeslee</a>).</p>
     </div>
   </div>
-  <div class="wrap">
-	<div class="hero-logo">
-      <div class="hero-stat">
-        <div class="label">HOT BUTTON HAS SPENT...</div>
-        <div class="num" id="stat-years">8</div>
-        <p>years on the air! We've been recording regularly since 2018!</p>
-      </div>
-    </div>
-	<div class="hero-logo">
-      <div class="hero-stat">
-        <div class="label">SINCE 2018 WE'VE COVERED...</div>
-        <div class="num" id="stat-num">126</div>
-        <p>topics, with dev stories, controversies, and community stories!</p>
-      </div>
-    </div>
-	<div class="hero-logo">
-      <div class="hero-stat">
-        <div class="label">WE'VE ALSO WATCHED...</div>
-        <div class="num" id="stat-comm">6</div>
-        <p>video game movies, which you can watch along with us through our commentaries!</p>
-      </div>
-    </div>
-  </div>
 </section>
 <div class="stripe" aria-hidden="true"></div>
 <section class="suggest" id="suggest">
@@ -99,47 +76,5 @@ h1{font-size:clamp(40px,7vw,88px);line-height:.98}
 
 <div id="site-footer"></div>
 
-<script>
-// Keeps the episode count up to date from the episode list (and the live feed when the browser allows it).
-/*var statEl = document.getElementById('stat-num');
-  function newest(list) {
-    var n = 0;
-    list.forEach(function (ep) {
-      var m = String(ep.title).match(/^Episode (\d+):/);
-      if (m) n = Math.max(n, parseInt(m[1], 10));
-    });
-    return n;
-  }
-  function show(list) { var n = newest(list); if (n && statEl) statEl.textContent = n; }
-  fetch('episodes.json', { cache: 'no-cache' })
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(show)
-    .catch(function () {})
-    .then(function () {
-      return fetch('https://feed.podbean.com/hotbutton/feed.xml', { cache: 'no-cache' })
-        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
-        .then(function (xml) {
-          var doc = new DOMParser().parseFromString(xml, 'text/xml');
-          var items = Array.prototype.slice.call(doc.querySelectorAll('item'));
-          if (items.length > 20) show(items.map(function (it) { return { title: (it.querySelector('title') || {}).textContent || '' }; }));
-        });
-    })
-    .catch(function () {});
-*/
-fetch('episodes.json')
-    .then(function (r) { return r.json(); })
-    .then(function (eps) {
-      var total = eps.length;
-      var numbered = eps.filter(function (e) { return /^Episode\s+\d+/i.test(e.title); }).length;
-      var commentaries = eps.filter(function (e) { return /Commentary/i.test(e.title); }).length;
-      var goty = eps.filter(function (e) { return /Game of the Year/i.test(e.title); }).length;
-      var years = Math.max(1, new Date().getFullYear() - 2018);
-
-      document.getElementById('stat-num').textContent = numbered;
-      document.getElementById('stat-comm').textContent = commentaries;
-      document.getElementById('stat-years').textContent = years;
-    })
-    .catch(function () { /* Keeps hardcoded fallback numbers if offline */ });
-</script>
 </body>
 </html>

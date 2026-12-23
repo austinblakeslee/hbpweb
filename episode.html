@@ -394,6 +394,7 @@ input[type=range]::-moz-range-thumb {
 <body>
 
 <script src="site.js"></script>
+<script src="series-data.js"></script>
 
 <main>
 <section class="hero">
@@ -442,6 +443,7 @@ input[type=range]::-moz-range-thumb {
     <div class="btns episode-actions">
       <a class="btn btn-yellow" id="podbean-link2" href="https://hotbutton.podbean.com/" target="_blank" rel="noopener" hidden>Open on Podbean</a>
       <a class="btn btn-yellow" href="episodes.html">All episodes</a>
+      <span id="groups" style="display:contents"></span>
     </div>
   </div>
 </section>
@@ -614,6 +616,19 @@ input[type=range]::-moz-range-thumb {
     el.querySelector('.d').textContent = t.tag + ' · ' + ep.date;
     el.classList.remove('gone'); el.removeAttribute('aria-hidden');
   }
+  // Links to the series and collections this episode belongs to (data lives in series-data.js)
+  function showGroups(title) {
+    var box = $('groups'), D = window.SERIES_DATA;
+    box.textContent = '';
+    if (!D || !D.groupsFor) return;
+    D.groupsFor(title).forEach(function (g) {
+      var m = D.meta[g.kind], a = document.createElement('a');
+      a.className = 'btn btn-yellow';
+      a.href = m.page + '#' + g.id;
+      a.textContent = g.kind === 'movies' ? m.btn : m.btn + g.name;
+      box.appendChild(a);
+    });
+  }
   var shown = false;
   function render(list) {
     var i = -1;
@@ -638,6 +653,7 @@ input[type=range]::-moz-range-thumb {
     $('podbean-link2').href = ep.link;
     showAudio(ep.audio);
     showDesc(ep.description);
+    showGroups(ep.title);
     neighbor($('newer'), list[i - 1]);
     neighbor($('older'), list[i + 1]);
     neighbor($('now'), ep);
